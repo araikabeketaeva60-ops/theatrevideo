@@ -2,15 +2,16 @@
   "name": "theatrevideo",
   "version": "1.0.0",
   "private": true,
-  "description": "Remotion project: vertical Instagram Reels theatre trailer",
+  "description": "QARSAQBAEV THEATRE — «Тастамашы, ана» cinematic Instagram Reels trailer (Remotion)",
   "scripts": {
-    "dev": "remotion studio",
-    "studio": "remotion studio",
+    "studio": "remotion studio src/index.ts",
+    "dev": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit",
-    "render": "remotion render TheatreTrailer out/TheatreTrailer.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
-    "still": "remotion still TheatreTrailer out/preview.png --frame=60",
-    "upgrade": "remotion upgrade"
+    "qc": "python3 scripts/qc.py",
+    "audio": "python3 scripts/generate-audio.py",
+    "render": "bash scripts/render.sh",
+    "cover": "remotion still src/index.ts ReelsCover out/qarsaqbaev-reels-cover.png",
+    "still": "remotion still src/index.ts TheatreTrailer out/preview.png --frame=1140"
   },
   "engines": {
     "node": ">=18"
@@ -18,7 +19,8 @@
   "dependencies": {
     "@remotion/cli": "4.0.550",
     "@remotion/fonts": "4.0.550",
-    "@remotion/transitions": "4.0.550",
+    "@remotion/motion-blur": "4.0.550",
+    "@remotion/noise": "4.0.550",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.550"

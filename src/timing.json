@@ -1,0 +1,32 @@
+{
+  "_comment": "All times in SECONDS. Shared by the video (src/) and the soundtrack generator (scripts/generate-audio.py). If you change a time here, run: python3 scripts/generate-audio.py",
+  "fps": 30,
+  "duration": 40,
+  "scenes": {
+    "s1": { "from": 0, "to": 5 },
+    "s2": { "from": 5, "to": 10 },
+    "s3": { "from": 10, "to": 15 },
+    "s4": { "from": 15, "to": 22 },
+    "s5": { "from": 22, "to": 32 },
+    "s6": { "from": 32, "to": 40 }
+  },
+  "events": {
+    "s1Text": 1.5,
+    "spotlightOn": 5.5,
+    "s2Text": 5.9,
+    "s3Text": 11.2,
+    "pageTurns": [10.7, 12.1, 13.5],
+    "heartbeat": { "start": 11.0, "interval": 0.94, "end": 18.0 },
+    "silenceFrom": 18.4,
+    "titleHit": 19.0,
+    "number77": 22.4,
+    "beat": 0.6,
+    "phrases": [24.2, 26.6, 29.0],
+    "curtainOpen": 32.0,
+    "logo": 33.2,
+    "theatreName": 34.0,
+    "projectName": 35.2,
+    "comingSoon": 36.4,
+    "fadeOutFrom": 38.4
+  }
+}

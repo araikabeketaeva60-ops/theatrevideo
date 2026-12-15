@@ -1,52 +1,81 @@
-# theatrevideo
+# QARSAQBAEV THEATRE — «Тастамашы, ана» trailer
 
-A [Remotion](https://www.remotion.dev) project for a vertical Instagram Reels theatre trailer.
+A cinematic 40-second Instagram Reels trailer for the media project
+**«Шымылдық артында»**, built with [Remotion](https://www.remotion.dev)
+(React + TypeScript) and rendered in the cloud by GitHub Actions.
 
-| Setting        | Value            |
-| -------------- | ---------------- |
-| Composition ID | `TheatreTrailer` |
-| Size           | 1080 × 1920      |
-| Frame rate     | 30 fps           |
-| Length         | 40 s (1200 frames) |
-| Output         | H.264 MP4, yuv420p |
+| | |
+|---|---|
+| Composition | `TheatreTrailer` (cover: `ReelsCover`) |
+| Format | 1080 × 1920 (9:16), 30 fps, 40 s = 1200 frames |
+| Video | H.264 MP4, yuv420p |
+| Audio | AAC 320 kb/s, 48 kHz stereo, mastered to −14 LUFS, true peak ≤ −1.5 dBTP |
 
-## Change the video from an iPhone
+## Get the video on your iPhone
 
-1. Open this repo on github.com in Safari (or in the GitHub app → *View code*).
-2. Open **`src/config.ts`**, tap the ✏️ pencil, and change the text (title, quotes, dates, colours).
-3. Tap **Commit changes**. The video renders again automatically.
+**Easiest: the release link.** Open the repository on github.com → **Releases** →
+**Latest trailer render** → tap `qarsaqbaev-trailer.mp4`. It plays in Safari;
+tap **Share → Save Video** to put it in Photos.
 
-## Download the rendered MP4
+**From the workflow artifact.** **Actions** tab → **Render video** → newest run (green ✓).
+Scroll to **Artifacts** → tap `qarsaqbaev-trailer-N`. A `.zip` downloads; open it in
+the **Files** app (tap it to unzip), then long-press the MP4 → **Share → Save Video**.
+The zip also holds the Reels cover (`qarsaqbaev-reels-cover.jpg`).
 
-1. Open the **Actions** tab → **Render video** → the newest run (takes about 3–5 min).
-2. At the bottom of the run page, under **Artifacts**, tap **TheatreTrailer-N**.
-3. It downloads as a `.zip`. Open it in the **Files** app; tapping the zip extracts
-   `TheatreTrailer.mp4`. Long-press the MP4 → **Share** → **Save Video** to put it in Photos.
+**Re-render without changes:** Actions → Render video → **Run workflow**.
+A render takes about 10–20 minutes.
 
-To render without changing anything: **Actions → Render video → Run workflow**.
+## Change something from the iPhone
 
-> Artifact downloads need you to be signed in to GitHub. Artifacts are kept for 30 days.
+Edit a file on github.com (pencil ✏️ icon) and tap **Commit changes**. The video re-renders automatically.
 
-## Project layout
+| What | File |
+|---|---|
+| All text, colours, image list, sound-effect cues, mix levels | `src/config.ts` |
+| Scene timing / sync points (seconds) | `src/timing.json` ¹ |
+| Visual design of each scene | `src/scenes.tsx`, `src/fx.tsx` |
 
-```
-src/config.ts         ← text, colours, length (edit this)
-src/TheatreTrailer.tsx  scene timeline
-src/components.tsx      curtains, spotlight, animations
-src/fonts.ts            loads fonts from public/fonts (no internet needed)
-src/Root.tsx            registers the composition
-public/                 images, music and fonts (use staticFile("name"))
-.github/workflows/render-video.yml  cloud render
-```
+¹ The music is composed against these times. After changing them, the soundtrack needs
+regenerating (`python3 scripts/generate-audio.py`); ask Claude to do it for you.
 
-## Commands (on a computer or in a cloud session)
+## Storyboard
+
+| Time | Scene | Text |
+|---|---|---|
+| 0–5 s | Black → velvet curtain, narrow golden spotlight, dust | Әр сахнаның өз сыры бар… |
+| 5–10 s | Empty stage, chair, spotlight switches on | Әр кейіпкердің өз тағдыры бар… |
+| 10–15 s | Script pages, notes, pen; pages turn | Ал кейбір тағдырлар үнсіз қалмауы керек… |
+| 15–22 s | Lonely child → silence → title over mother & child | Тастамашы, ана |
+| 22–32 s | Monumental metallic 77, moving spotlights | 77 күн · Бір команда · Бір спектакль |
+| 32–40 s | Curtains open, logo, climax, fade to black | QARSAQBAEV THEATRE · ШЫМЫЛДЫҚ АРТЫНДА · ЖУЫРДА |
+
+## Sound
+
+The whole soundtrack is **original**, synthesised from code by `scripts/generate-audio.py`
+(no samples, no existing music): melancholic piano, cello and violin lines, pads,
+orchestral percussion, plus separate layers for the clock, heartbeat, booms, bass
+impacts, risers, reverse risers, whooshes, paper, page turns, theatre ambience,
+spotlight, golden shimmer, velvet curtain and reverb tails. Each layer is placed
+frame-accurately in `src/AudioMix.tsx` from the cue list in `src/config.ts`.
+
+## Assets
+
+`public/assets/images` — storyboard panels, mother & child (from the poster, without its lettering) and the logo.
+`public/assets/audio` — generated WAV stems. `public/fonts` — Cormorant Garamond and Montserrat
+(SIL Open Font License), both with full Kazakh Cyrillic (Ә Ғ Қ Ң Ө Ұ Ү І Һ).
+All lettering is rendered as live text, never baked into images.
+
+## Commands (cloud session or computer)
 
 ```bash
-npm ci              # install
-npm run studio      # live preview at http://localhost:3000
-npm run typecheck   # TypeScript check
-npm run render      # → out/TheatreTrailer.mp4
-npm run still       # → out/preview.png (frame 60)
+npm ci
+npm run studio      # live preview
+npm run typecheck   # TypeScript
+npm run qc          # text / fonts / assets / timing check (needs: pip install fonttools brotli)
+npm run render      # → out/qarsaqbaev-trailer.mp4 + out/qarsaqbaev-reels-cover.{png,jpg}
+npm run audio       # regenerate the soundtrack (needs: pip install numpy scipy)
 ```
 
-Fonts: Playfair Display and Montserrat, SIL Open Font License (`public/fonts/OFL-*.txt`).
+`npm run render` runs
+`npx remotion render src/index.ts TheatreTrailer …`, then masters the audio
+(ffmpeg two-pass loudnorm) and checks resolution, frame count, duration and loudness.
