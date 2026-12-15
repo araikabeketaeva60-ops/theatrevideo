@@ -1,0 +1,68 @@
+name: Render video
+
+# Runs automatically on every push that changes the video,
+# and manually from the GitHub app / website ("Run workflow").
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "remotion.config.ts"
+      - ".github/workflows/render-video.yml"
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install system libraries for headless Chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 \
+            libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 \
+            libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Download headless browser
+        run: npx remotion browser ensure
+
+      - name: Render TheatreTrailer
+        run: npm run render
+
+      - name: Render preview image
+        run: npm run still
+
+      - name: Check output
+        run: ls -lh out/
+
+      - name: Upload MP4 as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheatreTrailer-${{ github.run_number }}
+          path: |
+            out/TheatreTrailer.mp4
+            out/preview.png
+          retention-days: 30
+          if-no-files-found: error

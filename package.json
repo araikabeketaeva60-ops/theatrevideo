@@ -1,0 +1,31 @@
+{
+  "name": "theatrevideo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion project: vertical Instagram Reels theatre trailer",
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "render": "remotion render TheatreTrailer out/TheatreTrailer.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "still": "remotion still TheatreTrailer out/preview.png --frame=60",
+    "upgrade": "remotion upgrade"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/transitions": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}
