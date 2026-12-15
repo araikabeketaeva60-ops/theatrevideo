@@ -1,0 +1,30 @@
+{
+  "name": "independence-35",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cinematic Reels film: 35 years of Independence of Kazakhstan",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "preview": "remotion render src/index.ts Independence35 output/preview.mp4 --scale=0.5 --crf=28",
+    "render": "remotion render src/index.ts Independence35 output/Independence_35_Cinematic_Reels.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k",
+    "cover": "remotion still src/index.ts Cover output/Independence_35_Cover.png",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@remotion/transitions": "^4.0.550",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/forum": "^5.3.1",
+    "@fontsource/marck-script": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@types/react": "^18.3.33",
+    "typescript": "^7.0.2"
+  }
+}

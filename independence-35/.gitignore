@@ -1,0 +1,5 @@
+node_modules
+# Event footage of students and anything derived from it stays local (privacy)
+public/videos/
+public/assets/cover_*.jpg
+output/

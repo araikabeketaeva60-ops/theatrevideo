@@ -1,0 +1,19 @@
+{
+  "_note": "Shared by the Python score generator (tools/make_score.py) and the Remotion timeline. Times in seconds, 30 fps. BPM grid origins are where the cut grid starts.",
+  "fps": 30,
+  "bpm": 100,
+  "anthemStart": 7.0,
+  "anthemEnd": 12.0,
+  "titleHit1991": 12.2,
+  "titleHit35": 13.4,
+  "gentleStart": 15.0,
+  "breathStart": 30.0,
+  "dropTime": 32.6,
+  "performanceEndHit": 50.0,
+  "speechEnd": 53.1,
+  "climaxRiserStart": 63.8,
+  "climaxHits": [66.2, 70.4, 74.6],
+  "climaxEnd": 80.0,
+  "finalTitleHit": 83.7,
+  "musicEnd": 89.6
+}

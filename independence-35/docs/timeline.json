@@ -1,0 +1,883 @@
+{
+ "scenes": [
+  {
+   "id": "intro",
+   "name": "SCENE 01 — Mysterious opening",
+   "from": 0,
+   "dur": 210
+  },
+  {
+   "id": "flag",
+   "name": "SCENE 02 — National spirit",
+   "from": 210,
+   "dur": 240
+  },
+  {
+   "id": "backstage",
+   "name": "SCENE 03 — The story behind the stage",
+   "from": 450,
+   "dur": 450
+  },
+  {
+   "id": "performance",
+   "name": "SCENE 04 — The energy of Independence",
+   "from": 900,
+   "dur": 600
+  },
+  {
+   "id": "award",
+   "name": "SCENE 05 — The future of Kazakhstan",
+   "from": 1500,
+   "dur": 450
+  },
+  {
+   "id": "climax",
+   "name": "SCENE 06 — Epic climax",
+   "from": 1950,
+   "dur": 450
+  },
+  {
+   "id": "final",
+   "name": "SCENE 07 — Grand finale",
+   "from": 2400,
+   "dur": 300
+  }
+ ],
+ "shots": [
+  {
+   "scene": "01",
+   "start": 24,
+   "end": 60,
+   "clip": "IMG_0392",
+   "src": 1.4,
+   "rate": 1,
+   "fx": "glimpse",
+   "note": "marching boots close-up — authentic footsteps"
+  },
+  {
+   "scene": "01",
+   "start": 60,
+   "end": 96,
+   "clip": "IMG_0377",
+   "src": 0.6,
+   "rate": 1,
+   "fx": "glimpse",
+   "note": "white-gloved hands holding the flag pole"
+  },
+  {
+   "scene": "01",
+   "start": 96,
+   "end": 132,
+   "clip": "IMG_0393",
+   "src": 1.2,
+   "rate": 1,
+   "fx": "glimpse",
+   "note": "honor-guard uniforms, original command audio"
+  },
+  {
+   "scene": "01",
+   "start": 132,
+   "end": 168,
+   "clip": "IMG_0434",
+   "src": 0,
+   "rate": 1,
+   "fx": "glimpse",
+   "note": "young dancer in costume preparing"
+  },
+  {
+   "scene": "01",
+   "start": 168,
+   "end": 210,
+   "clip": "IMG_0377",
+   "src": 2.2,
+   "rate": 1,
+   "fx": "glimpse",
+   "note": "golden sun & eagle on the flag"
+  },
+  {
+   "scene": "02",
+   "start": 210,
+   "end": 306,
+   "clip": "IMG_0377",
+   "src": 0,
+   "rate": 1,
+   "fx": "cut",
+   "note": "honor guard with the flag, hands on hearts — anthem"
+  },
+  {
+   "scene": "02",
+   "start": 306,
+   "end": 360,
+   "clip": "IMG_0379",
+   "src": 0.2,
+   "rate": 1,
+   "fx": "cut",
+   "note": "whole hall standing for the anthem"
+  },
+  {
+   "scene": "02",
+   "start": 360,
+   "end": 450,
+   "clip": "IMG_0379",
+   "src": 1.9,
+   "rate": 0.5,
+   "fx": "cut",
+   "note": "title background, slow motion"
+  },
+  {
+   "scene": "03",
+   "start": 450,
+   "end": 550,
+   "clip": "IMG_0429",
+   "src": 0.2,
+   "rate": 0.85,
+   "fx": "dissolve",
+   "note": "presenters ready on stage"
+  },
+  {
+   "scene": "03",
+   "start": 538,
+   "end": 638,
+   "clip": "IMG_0415",
+   "src": 0.3,
+   "rate": 0.8,
+   "fx": "dissolve",
+   "note": "children in national costume waiting"
+  },
+  {
+   "scene": "03",
+   "start": 626,
+   "end": 726,
+   "clip": "IMG_0432",
+   "src": 0.2,
+   "rate": 0.8,
+   "fx": "dissolve",
+   "note": "student reader with microphone"
+  },
+  {
+   "scene": "03",
+   "start": 714,
+   "end": 804,
+   "clip": "IMG_0405",
+   "src": 0.3,
+   "rate": 0.85,
+   "fx": "dissolve",
+   "note": "teachers on stage"
+  },
+  {
+   "scene": "03",
+   "start": 792,
+   "end": 900,
+   "clip": "IMG_0426",
+   "src": 0.2,
+   "rate": 0.8,
+   "fx": "dissolve",
+   "note": "young singer in ornamented jacket"
+  },
+  {
+   "scene": "04",
+   "start": 900,
+   "end": 978,
+   "clip": "IMG_0377",
+   "src": 3,
+   "rate": 0.5,
+   "fx": "cut",
+   "note": "“Отыз бес жыл…” breath before the drop"
+  },
+  {
+   "scene": "04",
+   "start": 978,
+   "end": 1032,
+   "clip": "IMG_0392",
+   "src": 1.2,
+   "rate": 1,
+   "fx": "flash",
+   "note": "DROP — military march"
+  },
+  {
+   "scene": "04",
+   "start": 1032,
+   "end": 1068,
+   "clip": "IMG_0423",
+   "src": 0.4,
+   "rate": 1,
+   "fx": "whip",
+   "note": "national dance"
+  },
+  {
+   "scene": "04",
+   "start": 1068,
+   "end": 1104,
+   "clip": "IMG_0434",
+   "src": 3.4,
+   "rate": 1,
+   "fx": "zoom",
+   "note": "young dancer"
+  },
+  {
+   "scene": "04",
+   "start": 1104,
+   "end": 1140,
+   "clip": "IMG_0393",
+   "src": 1,
+   "rate": 1,
+   "fx": "flash",
+   "note": "military skills"
+  },
+  {
+   "scene": "04",
+   "start": 1140,
+   "end": 1194,
+   "clip": "IMG_0423",
+   "src": 4.4,
+   "rate": "1.4×24f→0.55×30f",
+   "fx": "whip",
+   "note": "dance — speed ramp"
+  },
+  {
+   "scene": "04",
+   "start": 1194,
+   "end": 1230,
+   "clip": "IMG_0426",
+   "src": 0.6,
+   "rate": 1,
+   "fx": "zoom",
+   "note": "singer close-up"
+  },
+  {
+   "scene": "04",
+   "start": 1230,
+   "end": 1266,
+   "clip": "IMG_0415",
+   "src": 1.2,
+   "rate": 1,
+   "fx": "flash",
+   "note": "children ensemble with bells"
+  },
+  {
+   "scene": "04",
+   "start": 1266,
+   "end": 1302,
+   "clip": "IMG_0392",
+   "src": 3,
+   "rate": 1,
+   "fx": "whip",
+   "note": "marching feet"
+  },
+  {
+   "scene": "04",
+   "start": 1302,
+   "end": 1356,
+   "clip": "IMG_0434",
+   "src": 5.4,
+   "rate": "1.5×18f→0.6×36f",
+   "fx": "cut",
+   "note": "dancer arms raised — speed ramp"
+  },
+  {
+   "scene": "04",
+   "start": 1356,
+   "end": 1392,
+   "clip": "IMG_0437",
+   "src": 1,
+   "rate": 1,
+   "fx": "zoom",
+   "note": "girls vocal ensemble"
+  },
+  {
+   "scene": "04",
+   "start": 1392,
+   "end": 1428,
+   "clip": "IMG_0423",
+   "src": 2.4,
+   "rate": 1,
+   "fx": "whip",
+   "note": "dance turn"
+  },
+  {
+   "scene": "04",
+   "start": 1428,
+   "end": 1464,
+   "clip": "IMG_0393",
+   "src": 3.4,
+   "rate": 1,
+   "fx": "flash",
+   "note": "cadet"
+  },
+  {
+   "scene": "04",
+   "start": 1464,
+   "end": 1500,
+   "clip": "IMG_0379",
+   "src": 0.5,
+   "rate": 1,
+   "fx": "zoom",
+   "note": "the whole hall"
+  },
+  {
+   "scene": "05",
+   "start": 1500,
+   "end": 1600,
+   "clip": "IMG_0398",
+   "src": 1.9,
+   "rate": 1,
+   "fx": "dissolve",
+   "note": "congratulatory speech (original audio); certificates in the frame"
+  },
+  {
+   "scene": "05",
+   "start": 1585,
+   "end": 1685,
+   "clip": "IMG_0405",
+   "src": 0.4,
+   "rate": 0.8,
+   "fx": "dissolve",
+   "note": "proud teachers"
+  },
+  {
+   "scene": "05",
+   "start": 1670,
+   "end": 1770,
+   "clip": "IMG_0432",
+   "src": 1.2,
+   "rate": 0.75,
+   "fx": "dissolve",
+   "note": "students on stage"
+  },
+  {
+   "scene": "05",
+   "start": 1755,
+   "end": 1855,
+   "clip": "IMG_0429",
+   "src": 2.4,
+   "rate": 0.75,
+   "fx": "dissolve",
+   "note": "young presenters"
+  },
+  {
+   "scene": "05",
+   "start": 1840,
+   "end": 1950,
+   "clip": "IMG_0415",
+   "src": 2,
+   "rate": 0.75,
+   "fx": "dissolve",
+   "note": "the youngest generation"
+  },
+  {
+   "scene": "06",
+   "start": 1950,
+   "end": 1968,
+   "clip": "IMG_0377",
+   "src": 1,
+   "rate": 1,
+   "fx": "flash",
+   "note": ""
+  },
+  {
+   "scene": "06",
+   "start": 1968,
+   "end": 1986,
+   "clip": "IMG_0423",
+   "src": 3,
+   "rate": 1,
+   "fx": "whip",
+   "note": ""
+  },
+  {
+   "scene": "06",
+   "start": 1986,
+   "end": 2076,
+   "clip": "IMG_0379",
+   "src": 0.3,
+   "rate": 0.5,
+   "fx": "title",
+   "note": "TITLE “35 жылдық тағылым.” — base"
+  },
+  {
+   "scene": "06",
+   "start": 1986,
+   "end": 2076,
+   "clip": "IMG_0377",
+   "src": 0.5,
+   "rate": 0.5,
+   "fx": "title",
+   "note": "double-exposure overlay"
+  },
+  {
+   "scene": "06",
+   "start": 2076,
+   "end": 2094,
+   "clip": "IMG_0434",
+   "src": 4.8,
+   "rate": 1,
+   "fx": "zoom",
+   "note": ""
+  },
+  {
+   "scene": "06",
+   "start": 2094,
+   "end": 2112,
+   "clip": "IMG_0392",
+   "src": 2,
+   "rate": 1,
+   "fx": "whip",
+   "note": ""
+  },
+  {
+   "scene": "06",
+   "start": 2112,
+   "end": 2202,
+   "clip": "IMG_0423",
+   "src": 5,
+   "rate": 0.5,
+   "fx": "title",
+   "note": "TITLE “35 жылдық жасампаздық.” — base"
+  },
+  {
+   "scene": "06",
+   "start": 2112,
+   "end": 2202,
+   "clip": "IMG_0415",
+   "src": 1.5,
+   "rate": 0.5,
+   "fx": "title",
+   "note": "double-exposure overlay"
+  },
+  {
+   "scene": "06",
+   "start": 2202,
+   "end": 2220,
+   "clip": "IMG_0426",
+   "src": 1.5,
+   "rate": 1,
+   "fx": "flash",
+   "note": ""
+  },
+  {
+   "scene": "06",
+   "start": 2220,
+   "end": 2238,
+   "clip": "IMG_0393",
+   "src": 5,
+   "rate": 1,
+   "fx": "whip",
+   "note": ""
+  },
+  {
+   "scene": "06",
+   "start": 2238,
+   "end": 2340,
+   "clip": "IMG_0377",
+   "src": 1.5,
+   "rate": 0.5,
+   "fx": "title",
+   "note": "TITLE “Мәңгілік мұрат.” — base"
+  },
+  {
+   "scene": "06",
+   "start": 2238,
+   "end": 2340,
+   "clip": "IMG_0434",
+   "src": 6,
+   "rate": 0.5,
+   "fx": "title",
+   "note": "double-exposure overlay"
+  },
+  {
+   "scene": "06",
+   "start": 2340,
+   "end": 2358,
+   "clip": "IMG_0437",
+   "src": 2.5,
+   "rate": 1,
+   "fx": "zoom",
+   "note": ""
+  },
+  {
+   "scene": "06",
+   "start": 2358,
+   "end": 2376,
+   "clip": "IMG_0423",
+   "src": 6,
+   "rate": 1,
+   "fx": "whip",
+   "note": ""
+  },
+  {
+   "scene": "06",
+   "start": 2376,
+   "end": 2400,
+   "clip": "IMG_0379",
+   "src": 2.5,
+   "rate": 1,
+   "fx": "flash",
+   "note": ""
+  },
+  {
+   "scene": "07",
+   "start": 2400,
+   "end": 2520,
+   "clip": "IMG_0377",
+   "src": 0.2,
+   "rate": 0.6,
+   "fx": "shot",
+   "note": "last flag image → royal-blue final title"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "vo01",
+   "file": "audio/vo/vo01.wav",
+   "from": 22,
+   "speechFrom": 36,
+   "speechTo": 61,
+   "dur": 62
+  },
+  {
+   "id": "vo02",
+   "file": "audio/vo/vo02.wav",
+   "from": 91,
+   "speechFrom": 108,
+   "speechTo": 178,
+   "dur": 113
+  },
+  {
+   "id": "vo03",
+   "file": "audio/vo/vo03.wav",
+   "from": 457,
+   "speechFrom": 474,
+   "speechTo": 583,
+   "dur": 151
+  },
+  {
+   "id": "vo04",
+   "file": "audio/vo/vo04.wav",
+   "from": 593,
+   "speechFrom": 609,
+   "speechTo": 738,
+   "dur": 173
+  },
+  {
+   "id": "vo05",
+   "file": "audio/vo/vo05.wav",
+   "from": 898,
+   "speechFrom": 912,
+   "speechTo": 944,
+   "dur": 70
+  },
+  {
+   "id": "vo06",
+   "file": "audio/vo/vo06.wav",
+   "from": 1303,
+   "speechFrom": 1314,
+   "speechTo": 1438,
+   "dur": 158
+  },
+  {
+   "id": "vo07",
+   "file": "audio/vo/vo07.wav",
+   "from": 1595,
+   "speechFrom": 1608,
+   "speechTo": 1801,
+   "dur": 228
+  },
+  {
+   "id": "vo08",
+   "file": "audio/vo/vo08.wav",
+   "from": 1804,
+   "speechFrom": 1815,
+   "speechTo": 1965,
+   "dur": 181
+  },
+  {
+   "id": "vo09",
+   "file": "audio/vo/vo09.wav",
+   "from": 2236,
+   "speechFrom": 2247,
+   "speechTo": 2373,
+   "dur": 158
+  },
+  {
+   "id": "vo10",
+   "file": "audio/vo/vo10.wav",
+   "from": 2405,
+   "speechFrom": 2418,
+   "speechTo": 2496,
+   "dur": 117
+  }
+ ],
+ "sfx": [
+  {
+   "file": "audio/sfx/rumble.wav",
+   "at": 0,
+   "vol": 0.55
+  },
+  {
+   "file": "audio/sfx/clock_ticks.wav",
+   "at": 6,
+   "vol": 0.42,
+   "fadeOut": [
+    150,
+    200
+   ]
+  },
+  {
+   "file": "audio/sfx/heartbeat.wav",
+   "at": 40,
+   "vol": 0.7
+  },
+  {
+   "file": "audio/sfx/footsteps.wav",
+   "at": 24,
+   "vol": 0.28
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 55,
+   "vol": 0.16
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 91,
+   "vol": 0.16
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 127,
+   "vol": 0.16
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 163,
+   "vol": 0.16
+  },
+  {
+   "file": "audio/sfx/reverse_whoosh.wav",
+   "at": 140,
+   "vol": 0.4
+  },
+  {
+   "file": "audio/sfx/sub_drop.wav",
+   "at": 210,
+   "vol": 0.45
+  },
+  {
+   "file": "audio/sfx/riser_2s.wav",
+   "at": 306,
+   "vol": 0.18
+  },
+  {
+   "file": "audio/sfx/boom.wav",
+   "at": 366,
+   "vol": 0.55
+  },
+  {
+   "file": "audio/sfx/shimmer.wav",
+   "at": 366,
+   "vol": 0.35
+  },
+  {
+   "file": "audio/sfx/boom.wav",
+   "at": 402,
+   "vol": 0.85
+  },
+  {
+   "file": "audio/sfx/sub_drop.wav",
+   "at": 402,
+   "vol": 0.55
+  },
+  {
+   "file": "audio/sfx/shimmer.wav",
+   "at": 406,
+   "vol": 0.5
+  },
+  {
+   "file": "audio/sfx/whoosh.wav",
+   "at": 438,
+   "vol": 0.18
+  },
+  {
+   "file": "audio/sfx/shimmer.wav",
+   "at": 750,
+   "vol": 0.3
+  },
+  {
+   "file": "audio/sfx/reverse_whoosh.wav",
+   "at": 908,
+   "vol": 0.6
+  },
+  {
+   "file": "audio/sfx/boom.wav",
+   "at": 978,
+   "vol": 0.85
+  },
+  {
+   "file": "audio/sfx/sub_drop.wav",
+   "at": 978,
+   "vol": 0.6
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 1026,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 1134,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 1260,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 1386,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/flash_hit.wav",
+   "at": 978,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/flash_hit.wav",
+   "at": 1104,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/flash_hit.wav",
+   "at": 1230,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/flash_hit.wav",
+   "at": 1428,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/shimmer.wav",
+   "at": 1768,
+   "vol": 0.28
+  },
+  {
+   "file": "audio/sfx/boom.wav",
+   "at": 1986,
+   "vol": 0.75
+  },
+  {
+   "file": "audio/sfx/sub_drop.wav",
+   "at": 1986,
+   "vol": 0.5
+  },
+  {
+   "file": "audio/sfx/shimmer.wav",
+   "at": 1989,
+   "vol": 0.45
+  },
+  {
+   "file": "audio/sfx/boom.wav",
+   "at": 2112,
+   "vol": 0.75
+  },
+  {
+   "file": "audio/sfx/sub_drop.wav",
+   "at": 2112,
+   "vol": 0.5
+  },
+  {
+   "file": "audio/sfx/shimmer.wav",
+   "at": 2115,
+   "vol": 0.45
+  },
+  {
+   "file": "audio/sfx/boom.wav",
+   "at": 2238,
+   "vol": 0.75
+  },
+  {
+   "file": "audio/sfx/sub_drop.wav",
+   "at": 2238,
+   "vol": 0.5
+  },
+  {
+   "file": "audio/sfx/shimmer.wav",
+   "at": 2241,
+   "vol": 0.45
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 1962,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 2088,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 2214,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/whoosh_fast.wav",
+   "at": 2352,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/flash_hit.wav",
+   "at": 2202,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/flash_hit.wav",
+   "at": 2376,
+   "vol": 0.32
+  },
+  {
+   "file": "audio/sfx/reverse_whoosh.wav",
+   "at": 2441,
+   "vol": 0.35
+  },
+  {
+   "file": "audio/sfx/boom.wav",
+   "at": 2511,
+   "vol": 0.3
+  },
+  {
+   "file": "audio/sfx/shimmer.wav",
+   "at": 2511,
+   "vol": 0.5
+  },
+  {
+   "file": "audio/sfx/kobyz_sustain.wav",
+   "at": 2445,
+   "vol": 0.3,
+   "fadeOut": [
+    2620,
+    2698
+   ]
+  },
+  {
+   "file": "audio/sfx/hall_ambience.wav",
+   "at": 2480,
+   "vol": 0.12,
+   "fadeOut": [
+    2640,
+    2698
+   ]
+  },
+  {
+   "file": "audio/sfx/applause.wav",
+   "at": 2500,
+   "vol": 0.42,
+   "fadeOut": [
+    2630,
+    2698
+   ]
+  }
+ ]
+}

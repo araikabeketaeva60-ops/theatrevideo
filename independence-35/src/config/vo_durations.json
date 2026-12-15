@@ -1,0 +1,52 @@
+{
+ "vo01": {
+  "file": 2.06,
+  "speech_start": 0.456,
+  "speech_end": 1.304
+ },
+ "vo02": {
+  "file": 3.74,
+  "speech_start": 0.571,
+  "speech_end": 2.888
+ },
+ "vo03": {
+  "file": 5.02,
+  "speech_start": 0.569,
+  "speech_end": 4.214
+ },
+ "vo04": {
+  "file": 5.756,
+  "speech_start": 0.53,
+  "speech_end": 4.829
+ },
+ "vo05": {
+  "file": 2.332,
+  "speech_start": 0.456,
+  "speech_end": 1.531
+ },
+ "vo06": {
+  "file": 5.26,
+  "speech_start": 0.382,
+  "speech_end": 4.516
+ },
+ "vo07": {
+  "file": 7.596,
+  "speech_start": 0.434,
+  "speech_end": 6.875
+ },
+ "vo08": {
+  "file": 6.028,
+  "speech_start": 0.377,
+  "speech_end": 5.364
+ },
+ "vo09": {
+  "file": 5.259,
+  "speech_start": 0.382,
+  "speech_end": 4.589
+ },
+ "vo10": {
+  "file": 3.868,
+  "speech_start": 0.439,
+  "speech_end": 3.038
+ }
+}
