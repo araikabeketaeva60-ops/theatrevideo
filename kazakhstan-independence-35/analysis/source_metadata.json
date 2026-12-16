@@ -1,0 +1,199 @@
+{
+  "videos": [
+    {
+      "file": "IMG_0310.mp4",
+      "codec": "h264",
+      "coded_resolution": "1280x720",
+      "rotation": -90,
+      "display_resolution": "720x1280",
+      "orientation": "vertical 9:16",
+      "fps": "60/1",
+      "duration_s": 12.238,
+      "upscale_needed": true,
+      "content": "Night yard. 0–2.2 s: silver BMW angel-eye headlights + green BMW with flag; 2.4–5.8 s: two girls walk in beside the flag-draped car; 6.1–11.5 s: wide shot — cars lined up with flags, steam, street lights, girls in front.",
+      "used": [
+        "S02 6.1–8.25",
+        "S03 0.3–1.65",
+        "S10 3.0–4.4 (slow)",
+        "S17 9.3–11.55"
+      ],
+      "rejected": "11.6–12.2 s (camera starts to move off)"
+    },
+    {
+      "file": "IMG_0311.mov",
+      "codec": "h264",
+      "coded_resolution": "1920x1080",
+      "rotation": -90,
+      "display_resolution": "1080x1920",
+      "orientation": "vertical 9:16",
+      "fps": "60/1",
+      "duration_s": 7.353,
+      "upscale_needed": false,
+      "content": "0–1.5 s: silver BMW headlights in the dark (hook); 1.5–3.3 s: camera pans to the green car, flag and girl; 3.6–7.3 s: wide — big flag, two girls, cars, steam, street lights.",
+      "used": [
+        "S01 0–1.6 (slow)",
+        "S06 1.5–2.18 (slow)",
+        "S08 5.45–7.3",
+        "S14 3.6–5.67"
+      ]
+    },
+    {
+      "file": "IMG_0312.mov",
+      "codec": "h264",
+      "coded_resolution": "1920x1080",
+      "rotation": -90,
+      "display_resolution": "1080x1920",
+      "orientation": "vertical 9:16",
+      "fps": "60/1",
+      "duration_s": 7.868,
+      "upscale_needed": false,
+      "content": "0–1.6 s: close detail of the State Flag (sun & steppe eagle); 1.8–3.6 s: flag with girl in beige; 3.9–7.8 s: flag with both girls and cars with headlights.",
+      "used": [
+        "S07 0–1.2 (slow)",
+        "S13 3.75–5.01",
+        "S18 5.0–7.78 (slow)"
+      ]
+    },
+    {
+      "file": "IMG_0313.mov",
+      "codec": "h264",
+      "coded_resolution": "1920x1080",
+      "rotation": -90,
+      "display_resolution": "1080x1920",
+      "orientation": "vertical 9:16",
+      "fps": "60/1",
+      "duration_s": 6.987,
+      "upscale_needed": false,
+      "content": "0–2.7 s: close — girl in purple beside the flag (face clear); 3.4–6.9 s: flag fills frame, girl in beige, cars and snow behind.",
+      "used": [
+        "S09 0–2.9",
+        "S16 3.6–5.35"
+      ],
+      "rejected": "2.7–3.4 s (fast whip pan)"
+    },
+    {
+      "file": "IMG_0314.mov",
+      "codec": "h264",
+      "coded_resolution": "1920x1080",
+      "rotation": -90,
+      "display_resolution": "1080x1920",
+      "orientation": "vertical 9:16",
+      "fps": "60/1",
+      "duration_s": 4.767,
+      "upscale_needed": false,
+      "content": "Whole clip: close-up of the girl in purple with the flag's golden sun beside her — strongest emotional shot.",
+      "used": [
+        "S11 0.3–4.07",
+        "Cover frame @ 2.0 s"
+      ]
+    },
+    {
+      "file": "IMG_0315.mp4",
+      "codec": "h264",
+      "coded_resolution": "1280x720",
+      "rotation": -90,
+      "display_resolution": "720x1280",
+      "orientation": "vertical 9:16",
+      "fps": "60/1",
+      "duration_s": 11.172,
+      "upscale_needed": true,
+      "content": "0–6.3 s: real convoy of cars with flags leaving a petrol station, steam; 6.9–9.6 s: silver BMW drives off, tail-lights reflecting on ice.",
+      "used": [
+        "S04 4.4–5.55",
+        "S05 8.15–9.55",
+        "S12 2.4–3.65",
+        "S15 0–1.55"
+      ],
+      "rejected": "7.4–8.1 s (passer-by blocks lens in foreground); 9.7–11.2 s (unrelated white car crosses frame)"
+    }
+  ],
+  "audio": [
+    {
+      "file": "voiceover (user recording, 'Звук_диктора.m4a')",
+      "codec": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration_s": 29.653,
+      "analysis": {
+        "integrated_lufs": -27.0,
+        "true_peak_dbfs": -13.0,
+        "speech_segments_s": [
+          [
+            1.71,
+            3.17
+          ],
+          [
+            3.96,
+            5.33
+          ],
+          [
+            6.36,
+            7.67
+          ],
+          [
+            8.55,
+            8.98
+          ],
+          [
+            9.34,
+            12.2
+          ],
+          [
+            13.29,
+            14.15
+          ],
+          [
+            15.02,
+            16.58
+          ],
+          [
+            17.27,
+            18.86
+          ],
+          [
+            19.97,
+            20.73
+          ],
+          [
+            21.27,
+            22.02
+          ],
+          [
+            22.53,
+            23.67
+          ],
+          [
+            24.51,
+            25.27
+          ],
+          [
+            25.81,
+            27.02
+          ],
+          [
+            27.57,
+            28.11
+          ],
+          [
+            28.35,
+            29.06
+          ]
+        ],
+        "method": "ffmpeg silencedetect -40 dB / 0.2 s; segments map 1:1 to the 11 scripted phrases"
+      }
+    },
+    {
+      "file": "music (user supplied, 'Музыка_для_монтажа.mp3')",
+      "codec": "aac",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration_s": 192.958,
+      "analysis": {
+        "integrated_lufs": -7.4,
+        "tempo_bpm": 89,
+        "beat_s": 0.3367,
+        "structure": "0–10.3 rhythmic intro (no melody); 10.3 melody enters; 145.0 short break; 163.5–175.5 lighter breakdown; 175.52 downbeat of final section; ~187 natural final hit, tail to 190.5"
+      }
+    }
+  ]
+}

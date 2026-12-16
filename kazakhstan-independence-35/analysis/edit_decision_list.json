@@ -1,0 +1,846 @@
+{
+  "title": "БІЗДІ БІРІКТІРЕТІН БІР ТУ БАР! — Қазақстан Тәуелсіздігіне 35 жыл",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_s": 38,
+    "frames": 1140
+  },
+  "note": "Times in seconds. src_in/src_out refer to the ORIGINAL camera files (rotation applied). Shots with a dissolve overlap the previous shot by transition length.",
+  "shots": [
+    {
+      "n": 1,
+      "id": "S01",
+      "scene": "Hook",
+      "source_file": "IMG_0311.MOV",
+      "src_in": 0,
+      "src_out": 1.6,
+      "speed": "50% (true 60fps slow motion)",
+      "timeline_in": 0,
+      "timeline_out": 3.2,
+      "timeline_in_tc": "00:00:00:00",
+      "timeline_out_tc": "00:00:03:06",
+      "duration": 3.2,
+      "voiceover": [
+        "Біз әртүрліміз…"
+      ],
+      "transition": "cinematic fade-in from black (0.3 s hold)",
+      "effects": [
+        "60fps slow motion 50%",
+        "digital push-in",
+        "lens glow on headlights",
+        "film grain",
+        "vignette"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.06,
+        "scaleTo": 1.17,
+        "originX": 0.3,
+        "originY": 0.45
+      },
+      "description": "Silver BMW angel-eye headlights, night yard"
+    },
+    {
+      "n": 2,
+      "id": "S02",
+      "scene": "DifferentPeople",
+      "source_file": "IMG_0310.MP4",
+      "src_in": 6.1,
+      "src_out": 8.25,
+      "speed": "100%",
+      "timeline_in": 3.1,
+      "timeline_out": 5.25,
+      "timeline_in_tc": "00:00:03:03",
+      "timeline_out_tc": "00:00:05:08",
+      "duration": 2.15,
+      "voiceover": [
+        "Біз әртүрліміз…"
+      ],
+      "transition": "soft cut (4-frame dissolve) on voice",
+      "effects": [
+        "horizontal digital camera move",
+        "slow push-in"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.14,
+        "scaleTo": 1.18,
+        "xFrom": 2.5,
+        "xTo": -2.5,
+        "originY": 0.45
+      },
+      "description": "Wide: cars lined up with flags, steam, street lights"
+    },
+    {
+      "n": 3,
+      "id": "S03",
+      "scene": "DifferentDreams",
+      "source_file": "IMG_0310.MP4",
+      "src_in": 0.3,
+      "src_out": 1.65,
+      "speed": "100%",
+      "timeline_in": 5.2,
+      "timeline_out": 6.55,
+      "timeline_in_tc": "00:00:05:06",
+      "timeline_out_tc": "00:00:06:17",
+      "duration": 1.35,
+      "voiceover": [
+        "Арманымыз әртүрлі."
+      ],
+      "transition": "hard cut + whoosh",
+      "effects": [
+        "digital pull-out"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.12,
+        "scaleTo": 1.04,
+        "originX": 0.3,
+        "originY": 0.55
+      },
+      "description": "Headlights and the green car with flag"
+    },
+    {
+      "n": 4,
+      "id": "S04",
+      "scene": "DifferentDreams",
+      "source_file": "IMG_0315.MP4",
+      "src_in": 4.4,
+      "src_out": 5.55,
+      "speed": "100%",
+      "timeline_in": 6.55,
+      "timeline_out": 7.7,
+      "timeline_in_tc": "00:00:06:17",
+      "timeline_out_tc": "00:00:07:21",
+      "duration": 1.15,
+      "voiceover": [
+        "Арманымыз әртүрлі.",
+        "Бағытымыз әртүрлі."
+      ],
+      "transition": "hard cut",
+      "effects": [
+        "push-in"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.04,
+        "scaleTo": 1.11,
+        "originY": 0.55
+      },
+      "description": "Convoy with flags leaving the station"
+    },
+    {
+      "n": 5,
+      "id": "S05",
+      "scene": "DifferentDreams",
+      "source_file": "IMG_0315.MP4",
+      "src_in": 8.15,
+      "src_out": 9.55,
+      "speed": "100%",
+      "timeline_in": 7.7,
+      "timeline_out": 9.1,
+      "timeline_in_tc": "00:00:07:21",
+      "timeline_out_tc": "00:00:09:03",
+      "duration": 1.4,
+      "voiceover": [
+        "Бағытымыз әртүрлі."
+      ],
+      "transition": "hard cut + whoosh",
+      "effects": [
+        "horizontal digital move"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.1,
+        "scaleTo": 1.1,
+        "xFrom": 2,
+        "xTo": -2,
+        "originY": 0.6
+      },
+      "description": "Car driving its own road, tail-light reflections on ice"
+    },
+    {
+      "n": 6,
+      "id": "S06",
+      "scene": "DifferentDreams",
+      "source_file": "IMG_0311.MOV",
+      "src_in": 1.5,
+      "src_out": 2.175,
+      "speed": "50% (true 60fps slow motion)",
+      "timeline_in": 9.1,
+      "timeline_out": 10.45,
+      "timeline_in_tc": "00:00:09:03",
+      "timeline_out_tc": "00:00:10:14",
+      "duration": 1.35,
+      "voiceover": [],
+      "transition": "hard cut",
+      "effects": [
+        "60fps slow motion 50%",
+        "riser builds"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.05,
+        "scaleTo": 1.1,
+        "originY": 0.5
+      },
+      "description": "Camera pan toward the flag — lead-in to reveal"
+    },
+    {
+      "n": 7,
+      "id": "S07",
+      "scene": "FlagReveal",
+      "source_file": "IMG_0312.MOV",
+      "src_in": 0,
+      "src_out": 1.2,
+      "speed": "50% (true 60fps slow motion)",
+      "timeline_in": 10.45,
+      "timeline_out": 12.85,
+      "timeline_in_tc": "00:00:10:14",
+      "timeline_out_tc": "00:00:12:26",
+      "duration": 2.4,
+      "voiceover": [
+        "Бірақ бәрімізді біріктіретін бір құндылық бар."
+      ],
+      "transition": "impact cut on music entry",
+      "effects": [
+        "detail → wider digital zoom-out",
+        "60fps slow motion 50%",
+        "blue/gold emphasis via grade"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.38,
+        "scaleTo": 1.08,
+        "originX": 0.3,
+        "originY": 0.62
+      },
+      "description": "State Flag detail: sun & steppe eagle"
+    },
+    {
+      "n": 8,
+      "id": "S08",
+      "scene": "FlagReveal",
+      "source_file": "IMG_0311.MOV",
+      "src_in": 5.45,
+      "src_out": 7.3,
+      "speed": "100%",
+      "timeline_in": 12.6,
+      "timeline_out": 14.45,
+      "timeline_in_tc": "00:00:12:18",
+      "timeline_out_tc": "00:00:14:14",
+      "duration": 1.85,
+      "voiceover": [
+        "Бірақ бәрімізді біріктіретін бір құндылық бар."
+      ],
+      "transition": "cross dissolve 0.25 s",
+      "effects": [
+        "digital pull-out"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.14,
+        "scaleTo": 1.03,
+        "originX": 0.3,
+        "originY": 0.5
+      },
+      "description": "Wide: flag, children, cars, steam"
+    },
+    {
+      "n": 9,
+      "id": "S09",
+      "scene": "NextGeneration",
+      "source_file": "IMG_0313.MOV",
+      "src_in": 0,
+      "src_out": 2.9,
+      "speed": "100%",
+      "timeline_in": 14.05,
+      "timeline_out": 16.95,
+      "timeline_in_tc": "00:00:14:02",
+      "timeline_out_tc": "00:00:16:29",
+      "duration": 2.9,
+      "voiceover": [
+        "Бірақ бәрімізді біріктіретін бір құндылық бар.",
+        "Тәуелсіздік —"
+      ],
+      "transition": "cross dissolve 0.4 s",
+      "effects": [
+        "slow push-in toward the child",
+        "vignette"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.03,
+        "scaleTo": 1.1,
+        "originX": 0.4,
+        "originY": 0.3
+      },
+      "description": "Girl beside the flag, close"
+    },
+    {
+      "n": 10,
+      "id": "S10",
+      "scene": "NextGeneration",
+      "source_file": "IMG_0310.MP4",
+      "src_in": 3,
+      "src_out": 4.4,
+      "speed": "50% (true 60fps slow motion)",
+      "timeline_in": 16.5,
+      "timeline_out": 19.3,
+      "timeline_in_tc": "00:00:16:15",
+      "timeline_out_tc": "00:00:19:09",
+      "duration": 2.8,
+      "voiceover": [
+        "бабаларымыздың аманаты,",
+        "ұрпағымыздың болашағы."
+      ],
+      "transition": "cross dissolve 0.45 s",
+      "effects": [
+        "60fps slow motion 50%",
+        "push-in"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.1,
+        "scaleTo": 1.16,
+        "originX": 0.62,
+        "originY": 0.5
+      },
+      "description": "Two girls standing by the flag-draped car"
+    },
+    {
+      "n": 11,
+      "id": "S11",
+      "scene": "NextGeneration",
+      "source_file": "IMG_0314.MOV",
+      "src_in": 0.3,
+      "src_out": 4.07,
+      "speed": "100%",
+      "timeline_in": 18.85,
+      "timeline_out": 22.62,
+      "timeline_in_tc": "00:00:18:26",
+      "timeline_out_tc": "00:00:22:19",
+      "duration": 3.77,
+      "voiceover": [
+        "ұрпағымыздың болашағы.",
+        "Бір халық."
+      ],
+      "transition": "cross dissolve 0.45 s",
+      "effects": [
+        "slow push-in",
+        "soft light lift"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.02,
+        "scaleTo": 1.1,
+        "originX": 0.35,
+        "originY": 0.3
+      },
+      "description": "Close-up: girl and the golden sun of the flag"
+    },
+    {
+      "n": 12,
+      "id": "S12",
+      "scene": "NationalPride",
+      "source_file": "IMG_0315.MP4",
+      "src_in": 2.4,
+      "src_out": 3.65,
+      "speed": "100%",
+      "timeline_in": 22.62,
+      "timeline_out": 23.87,
+      "timeline_in_tc": "00:00:22:19",
+      "timeline_out_tc": "00:00:23:26",
+      "duration": 1.25,
+      "voiceover": [
+        "Бір халық.",
+        "Бір Отан."
+      ],
+      "transition": "beat hard cut + impact (music drop)",
+      "effects": [
+        "pull-out"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.16,
+        "scaleTo": 1.08,
+        "originY": 0.55
+      },
+      "description": "Convoy with flags — one people moving together"
+    },
+    {
+      "n": 13,
+      "id": "S13",
+      "scene": "NationalPride",
+      "source_file": "IMG_0312.MOV",
+      "src_in": 3.75,
+      "src_out": 5.01,
+      "speed": "100%",
+      "timeline_in": 23.87,
+      "timeline_out": 25.13,
+      "timeline_in_tc": "00:00:23:26",
+      "timeline_out_tc": "00:00:25:04",
+      "duration": 1.26,
+      "voiceover": [
+        "Бір Отан."
+      ],
+      "transition": "beat hard cut + impact",
+      "effects": [
+        "push-in"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.05,
+        "scaleTo": 1.13,
+        "originX": 0.3,
+        "originY": 0.5
+      },
+      "description": "Flag with children and headlights"
+    },
+    {
+      "n": 14,
+      "id": "S14",
+      "scene": "NationalPride",
+      "source_file": "IMG_0311.MOV",
+      "src_in": 3.6,
+      "src_out": 5.67,
+      "speed": "100%",
+      "timeline_in": 25.13,
+      "timeline_out": 27.2,
+      "timeline_in_tc": "00:00:25:04",
+      "timeline_out_tc": "00:00:27:06",
+      "duration": 2.07,
+      "voiceover": [
+        "Бір Тәуелсіздік!"
+      ],
+      "transition": "beat hard cut + big impact",
+      "effects": [
+        "grand pull-out",
+        "contrast lift"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.15,
+        "scaleTo": 1,
+        "originX": 0.45,
+        "originY": 0.4
+      },
+      "description": "Big flag, children, cars, steam"
+    },
+    {
+      "n": 15,
+      "id": "S15",
+      "scene": "MyKazakhstan",
+      "source_file": "IMG_0315.MP4",
+      "src_in": 0,
+      "src_out": 1.55,
+      "speed": "100%",
+      "timeline_in": 27.2,
+      "timeline_out": 28.75,
+      "timeline_in_tc": "00:00:27:06",
+      "timeline_out_tc": "00:00:28:23",
+      "duration": 1.55,
+      "voiceover": [
+        "Менің елім."
+      ],
+      "transition": "short dissolve",
+      "effects": [
+        "push-in"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.04,
+        "scaleTo": 1.1,
+        "originY": 0.55
+      },
+      "description": "Real moving convoy — the country moving forward"
+    },
+    {
+      "n": 16,
+      "id": "S16",
+      "scene": "MyKazakhstan",
+      "source_file": "IMG_0313.MOV",
+      "src_in": 3.6,
+      "src_out": 5.35,
+      "speed": "100%",
+      "timeline_in": 28.75,
+      "timeline_out": 30.5,
+      "timeline_in_tc": "00:00:28:23",
+      "timeline_out_tc": "00:00:30:15",
+      "duration": 1.75,
+      "voiceover": [
+        "Менің мақтанышым."
+      ],
+      "transition": "hard cut on phrase",
+      "effects": [
+        "pull-out"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.12,
+        "scaleTo": 1.03,
+        "originX": 0.45,
+        "originY": 0.35
+      },
+      "description": "The State Flag, full"
+    },
+    {
+      "n": 17,
+      "id": "S17",
+      "scene": "MyKazakhstan",
+      "source_file": "IMG_0310.MP4",
+      "src_in": 9.3,
+      "src_out": 11.55,
+      "speed": "100%",
+      "timeline_in": 30.5,
+      "timeline_out": 32.75,
+      "timeline_in_tc": "00:00:30:15",
+      "timeline_out_tc": "00:00:32:23",
+      "duration": 2.25,
+      "voiceover": [
+        "Менің Қазақстаным!"
+      ],
+      "transition": "hard cut on phrase",
+      "effects": [
+        "grand pull-out",
+        "light leak"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.2,
+        "scaleTo": 1,
+        "originX": 0.5,
+        "originY": 0.55
+      },
+      "description": "Widest, most complete image: people, cars, flags"
+    },
+    {
+      "n": 18,
+      "id": "S18",
+      "scene": "GrandFinale",
+      "source_file": "IMG_0312.MOV",
+      "src_in": 5,
+      "src_out": 7.775,
+      "speed": "50% (true 60fps slow motion)",
+      "timeline_in": 32.45,
+      "timeline_out": 38,
+      "timeline_in_tc": "00:00:32:14",
+      "timeline_out_tc": "00:00:38:00",
+      "duration": 5.55,
+      "voiceover": [],
+      "transition": "cross dissolve 0.3 s, fade to black at end",
+      "effects": [
+        "60fps slow motion 50%",
+        "top darkening for titles",
+        "gold typography"
+      ],
+      "camera_move": {
+        "scaleFrom": 1.08,
+        "scaleTo": 1,
+        "originX": 0.5,
+        "originY": 0.75
+      },
+      "description": "Flag with both children — finale plate"
+    }
+  ],
+  "titles": [
+    {
+      "id": "T01",
+      "text": "БІЗДІ НЕ / БІРІКТІРЕДІ?",
+      "in": 0.55,
+      "out": 2.95,
+      "style": "cinematic"
+    },
+    {
+      "id": "T02",
+      "text": "ӘРТҮРЛІ АДАМДАР",
+      "in": 3.2,
+      "out": 5.05,
+      "style": "cinematic"
+    },
+    {
+      "id": "T03",
+      "text": "ӘРТҮРЛІ АРМАН",
+      "in": 5.35,
+      "out": 7.5,
+      "style": "cinematic"
+    },
+    {
+      "id": "T04",
+      "text": "ӘРТҮРЛІ ЖОЛ",
+      "in": 7.78,
+      "out": 9.95,
+      "style": "cinematic"
+    },
+    {
+      "id": "T05",
+      "text": "БІР ТУ",
+      "in": 12.55,
+      "out": 14.3,
+      "style": "split"
+    },
+    {
+      "id": "T06",
+      "text": "БАБАЛАР АМАНАТЫ",
+      "in": 17,
+      "out": 19.05,
+      "style": "gold"
+    },
+    {
+      "id": "T07",
+      "text": "ҰРПАҚ / БОЛАШАҒЫ",
+      "in": 19.3,
+      "out": 22.3,
+      "style": "gold"
+    },
+    {
+      "id": "T08",
+      "text": "БІР ХАЛЫҚ",
+      "in": 22.62,
+      "out": 23.82,
+      "style": "cinematic"
+    },
+    {
+      "id": "T09",
+      "text": "БІР ОТАН",
+      "in": 23.87,
+      "out": 25.08,
+      "style": "cinematic"
+    },
+    {
+      "id": "T10",
+      "text": "БІР / ТӘУЕЛСІЗДІК",
+      "in": 25.13,
+      "out": 27.1,
+      "style": "stack"
+    },
+    {
+      "id": "T11",
+      "text": "МЕНІҢ / ҚАЗАҚСТАНЫМ!",
+      "in": 30.6,
+      "out": 32.55,
+      "style": "stack"
+    },
+    {
+      "id": "FINALE",
+      "text": "ҚАЗАҚСТАН ТӘУЕЛСІЗДІГІНЕ / 35 / ЖЫЛ / Тәуелсіздігіміз тұғырлы болсын!",
+      "in": 32.85,
+      "out": 38,
+      "style": "finale"
+    }
+  ],
+  "voiceover": {
+    "file": "public/audio/voiceover_kz.wav (cleaned copy of the user recording)",
+    "chunks": [
+      {
+        "srcIn": 1.5,
+        "srcOut": 8.3,
+        "filmAt": 2.8
+      },
+      {
+        "srcIn": 8.3,
+        "srcOut": 19.6,
+        "filmAt": 10.3
+      },
+      {
+        "srcIn": 19.6,
+        "srcOut": 24.2,
+        "filmAt": 22.2
+      },
+      {
+        "srcIn": 24.2,
+        "srcOut": 29.65,
+        "filmAt": 27.2
+      }
+    ],
+    "phrases_on_timeline": [
+      {
+        "start": 3.01,
+        "end": 4.47,
+        "text": "Біз әртүрліміз…"
+      },
+      {
+        "start": 5.26,
+        "end": 6.63,
+        "text": "Арманымыз әртүрлі."
+      },
+      {
+        "start": 7.66,
+        "end": 8.97,
+        "text": "Бағытымыз әртүрлі."
+      },
+      {
+        "start": 10.55,
+        "end": 14.2,
+        "text": "Бірақ бәрімізді біріктіретін бір құндылық бар."
+      },
+      {
+        "start": 15.29,
+        "end": 16.15,
+        "text": "Тәуелсіздік —"
+      },
+      {
+        "start": 17.02,
+        "end": 18.58,
+        "text": "бабаларымыздың аманаты,"
+      },
+      {
+        "start": 19.27,
+        "end": 20.86,
+        "text": "ұрпағымыздың болашағы."
+      },
+      {
+        "start": 22.57,
+        "end": 23.33,
+        "text": "Бір халық."
+      },
+      {
+        "start": 23.87,
+        "end": 24.62,
+        "text": "Бір Отан."
+      },
+      {
+        "start": 25.13,
+        "end": 26.27,
+        "text": "Бір Тәуелсіздік!"
+      },
+      {
+        "start": 27.51,
+        "end": 28.27,
+        "text": "Менің елім."
+      },
+      {
+        "start": 28.81,
+        "end": 30.02,
+        "text": "Менің мақтанышым."
+      },
+      {
+        "start": 30.57,
+        "end": 32.06,
+        "text": "Менің Қазақстаным!"
+      }
+    ]
+  },
+  "music": {
+    "file": "audio/music.wav",
+    "lowpassFile": "audio/music_lowpass.wav",
+    "m1": {
+      "srcIn": 0,
+      "filmAt": 0.3,
+      "filmOut": 14.55,
+      "xfade": 0.5
+    },
+    "m2": {
+      "srcIn": 166.9,
+      "filmAt": 14,
+      "filmOut": 38
+    },
+    "filterOpen": {
+      "from": 8.6,
+      "to": 10.6
+    }
+  },
+  "sound_design": [
+    {
+      "file": "audio/sfx_wind.wav",
+      "at": 0,
+      "gainDb": -16,
+      "length": 8,
+      "fadeOut": 3,
+      "label": "winter wind ambience"
+    },
+    {
+      "file": "audio/sfx_rumble.wav",
+      "at": 0,
+      "gainDb": -14,
+      "length": 5,
+      "label": "low-frequency rumble"
+    },
+    {
+      "file": "audio/sfx_impact.wav",
+      "at": 0.32,
+      "gainDb": -10,
+      "label": "opening low impact"
+    },
+    {
+      "file": "audio/sfx_whoosh.wav",
+      "at": 4.95,
+      "gainDb": -22,
+      "label": "soft whoosh"
+    },
+    {
+      "file": "audio/sfx_whoosh.wav",
+      "at": 7.45,
+      "gainDb": -22,
+      "label": "soft whoosh"
+    },
+    {
+      "file": "audio/sfx_riser.wav",
+      "at": 8.05,
+      "gainDb": -15,
+      "label": "riser into flag reveal"
+    },
+    {
+      "file": "audio/sfx_impact.wav",
+      "at": 10.45,
+      "gainDb": -11,
+      "label": "flag reveal impact"
+    },
+    {
+      "file": "audio/sfx_shimmer.wav",
+      "at": 12.55,
+      "gainDb": -24,
+      "label": "gold shimmer (БІР ТУ)"
+    },
+    {
+      "file": "audio/sfx_rumble.wav",
+      "at": 14,
+      "gainDb": -20,
+      "length": 6,
+      "label": "soft bed under children"
+    },
+    {
+      "file": "audio/sfx_riser.wav",
+      "at": 20.22,
+      "gainDb": -16,
+      "label": "riser into climax"
+    },
+    {
+      "file": "audio/sfx_impact.wav",
+      "at": 22.62,
+      "gainDb": -11,
+      "label": "БІР ХАЛЫҚ impact"
+    },
+    {
+      "file": "audio/sfx_impact.wav",
+      "at": 23.87,
+      "gainDb": -11,
+      "label": "БІР ОТАН impact"
+    },
+    {
+      "file": "audio/sfx_boom.wav",
+      "at": 25.13,
+      "gainDb": -11,
+      "length": 2.6,
+      "fadeOut": 0.8,
+      "label": "БІР ТӘУЕЛСІЗДІК boom"
+    },
+    {
+      "file": "audio/sfx_whoosh.wav",
+      "at": 27,
+      "gainDb": -20,
+      "label": "transition whoosh"
+    },
+    {
+      "file": "audio/sfx_shimmer.wav",
+      "at": 30.6,
+      "gainDb": -24,
+      "label": "gold shimmer (ҚАЗАҚСТАНЫМ)"
+    },
+    {
+      "file": "audio/sfx_wind.wav",
+      "at": 32.4,
+      "gainDb": -22,
+      "length": 5.6,
+      "fadeOut": 2,
+      "label": "wind under finale"
+    },
+    {
+      "file": "audio/sfx_boom.wav",
+      "at": 34.07,
+      "gainDb": -7,
+      "label": "final cinematic boom (35)"
+    },
+    {
+      "file": "audio/sfx_shimmer.wav",
+      "at": 34.15,
+      "gainDb": -22,
+      "label": "gold shimmer (35)"
+    }
+  ]
+}

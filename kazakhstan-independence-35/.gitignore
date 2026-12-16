@@ -1,0 +1,14 @@
+node_modules/
+# user originals and regenerable media (rebuild with: npm run prepare-media)
+analysis/src_*
+analysis/*.m4a
+analysis/*.mp3
+public/footage/
+public/audio/
+public/cover_plate.png
+output/qc/
+output/.*
+# media showing the children / footage stays local (delivered directly, not published to GitHub)
+output/*.mp4
+output/*.png
+analysis/contact_sheets/
