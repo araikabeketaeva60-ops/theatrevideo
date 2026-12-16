@@ -8,7 +8,5 @@ public/audio/
 public/cover_plate.png
 output/qc/
 output/.*
-# media showing the children / footage stays local (delivered directly, not published to GitHub)
-output/*.mp4
-output/*.png
+# contact sheets stay local
 analysis/contact_sheets/
