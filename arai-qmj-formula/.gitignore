@@ -1,0 +1,5 @@
+node_modules/
+output/_raw_*
+scripts/_*.wav
+scripts/__pycache__/
+output/*.mp4
