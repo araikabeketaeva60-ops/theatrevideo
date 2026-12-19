@@ -31,6 +31,7 @@ export function WinnerScreen() {
       <GoldParticles count={40} />
       <Confetti run={shown >= 4} />
       <h1 className="gold-title winner-title">Марапаттау</h1>
+      {state.content.info?.dedication && <p className="dedication">«{state.content.info.dedication}»</p>}
       <div className="winner-hero">
         <div className="rays big" aria-hidden />
         <img className="winner-cup" src={trophy} alt="Алтын кубок" />
@@ -59,6 +60,14 @@ export function WinnerScreen() {
           </div>
         ))}
       </div>
+
+      {state.content.info && shown >= 4 && (
+        <section className="award-note">
+          <p>{state.content.info.award}</p>
+          <p>{state.content.info.gift}</p>
+          <p className="song">🎵 {state.content.info.song}</p>
+        </section>
+      )}
 
       {hasTie && (
         <section className="panel-parchment tiebreak">

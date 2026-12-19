@@ -627,6 +627,14 @@ button.emblem:hover:not(.is-active) .emblem-shield { transform: translateY(-3px)
 .editor-msg { margin-top: .6rem; padding: .5rem 1rem; border-radius: 10px; font-weight: 700; }
 .editor-msg.ok { background: rgba(63,191,106,.2); color: #0f4d27; } .editor-msg.err { background: rgba(224,72,91,.18); color: #7a1424; }
 
+.rules-school { margin: 0 0 .6rem; font-weight: 700; color: #6b4a18; }
+.opening { margin: 0 0 1rem; padding: .8rem 1.1rem; border-left: 4px solid #c9a463; background: rgba(184,137,58,.12); border-radius: 0 12px 12px 0; font-style: italic; line-height: 1.5; }
+.mic-intro { margin: 0; font-style: italic; color: #6b4a18; text-align: center; font-size: 1.05rem; }
+.dedication { position: relative; z-index: 2; margin: .3rem 0 0; font-size: 1.5rem; font-style: italic; color: var(--gold-hi); text-shadow: 0 2px 4px rgba(0,0,0,.6); }
+.award-note { position: relative; z-index: 2; max-width: 60rem; margin: 1.4rem auto 0; padding: .9rem 1.4rem; border-radius: 16px; background: rgba(5, 20, 30, .7); box-shadow: 0 0 0 1px rgba(214,181,122,.5); font-size: 1.1rem; line-height: 1.45; animation: fadeIn .8s ease; }
+.award-note p { margin: .25rem 0; }
+.award-note .song { color: var(--gold-hi); }
+
 /* =========== МҰҒАЛІМ ПАНЕЛІ =========== */
 .drawer-back { position: fixed; inset: 0; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 60; }
 .drawer-back.open { opacity: 1; pointer-events: auto; }

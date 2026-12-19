@@ -14,6 +14,7 @@ export function MicrophoneGame() {
         <div className="panel-parchment mic-question" key={team}>
           <span className="corner c1" /><span className="corner c2" /><span className="corner c3" /><span className="corner c4" />
           <ActiveTeamTag team={team} />
+          {state.content.info?.micIntro && <p className="mic-intro">«{state.content.info.micIntro}»</p>}
           <p className="q-text">{state.content.mic[team]}</p>
         </div>
         <div className="mic-center">
