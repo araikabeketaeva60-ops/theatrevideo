@@ -1,0 +1,5 @@
+node_modules/
+out/
+*.log
+# rehearsal footage (minors) is kept out of git – regenerate with scripts/prepare_clips.sh
+public/clips/
