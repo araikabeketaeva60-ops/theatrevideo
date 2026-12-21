@@ -1,0 +1,6 @@
+node_modules/
+out/
+# derived from the source take by tools/build_media.py (re-create it, ~90 MB)
+public/media/talking.mp4
+# personal footage / voice and renders stay local (not published)
+public/media/
