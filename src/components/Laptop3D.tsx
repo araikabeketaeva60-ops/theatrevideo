@@ -234,6 +234,7 @@ export const PromptScene: React.FC = () => {
       <HoloParticles count={40} opacity={tw(p, PROMPT.click, PROMPT.click + 10, 0, 1) * (1 - dive)} area={[150, 500, 780, 1000]} />
       {/* portal: snow pouring out of the screen as we dive in */}
       <SnowFall count={90} seed={12} speed={2.2} wind={3} opacity={tw(p, PROMPT.portal - 6, PROMPT.portal + 8, 0, 1)} streak={2} />
+      <Flash at={0} dur={9} color={C.gold} peak={0.7} y="45%" />
       <Flash at={184} dur={8} color={C.ice} peak={0.8} />
       <Vignette strength={0.55} />
       <FilmGrain opacity={0.06} />
