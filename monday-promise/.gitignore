@@ -1,0 +1,9 @@
+node_modules
+out
+tools/.tmp
+tools/.src.mp4
+public/base.mp4
+public/voice.wav
+public/music.wav
+public/sfx
+public/edit_map.json
