@@ -83,8 +83,9 @@ export const TalkingHead: React.FC<{frame: number; pipOpacity?: number}> = ({fra
           height: bh,
           borderRadius: radius,
           overflow: 'hidden',
-          opacity: p > 0.5 ? pipOpacity : 1,
-          boxShadow: p > 0.05 ? `0 0 0 ${6 * p}px ${C.gold}, 0 0 ${40 * p}px rgba(214,181,122,${0.55 * p}), 0 20px 50px rgba(0,0,0,${0.5 * p})` : 'none',
+          // no PiP bubble: the shot shrinks away while the ChatGPT screen takes over
+          opacity: interpolate(p, [0.15, 0.75], [1, 0], clamp) * (p > 0.5 ? pipOpacity : 1),
+          boxShadow: 'none',
           background: C.navy,
         }}
       >
