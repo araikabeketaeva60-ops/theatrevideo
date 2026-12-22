@@ -1,0 +1,10 @@
+{
+  "grid": 1, "three": 49, "ask27": 77,
+  "notKnow": 106, "shatter": 141, "fear": 152, "afraid": 166,
+  "paper": 180, "writeEnd": 226, "strike": 234, "circle": 243, "deliberate": 199, "mistake": 213,
+  "answer": 263, "write2": 290, "flip": 344, "lock": 356, "lockShut": 371,
+  "step3": 427, "d3": 459, "d2": 478, "d1": 496, "drop": 514,
+  "table": 562, "checks": [566, 570, 574, 578, 582], "five": 589, "fiveEnd": 655,
+  "any": 659, "cards": [726, 745, 765],
+  "cta": 787, "share": 836, "loop": 870
+}

@@ -1,0 +1,9 @@
+node_modules/
+out/
+# personal footage and everything derived from it stays out of git (public repository)
+public/*.mp4
+public/*.wav
+public/*.png
+public/*.jpg
+public/person/
+source_media/
