@@ -5,6 +5,6 @@ remotion/out/
 remotion/public/talk/
 remotion/public/fg/
 remotion/public/audio.wav
-# репозиторий ашық: бейне мен жинақ беттері жарияланбайды
-output/
+# жинақ беттері мен толық архив жарияланбайды
+output/REMOTION_SOURCE.zip
 remotion/public/pages/
