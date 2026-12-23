@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+remotion/out/
+# түпнұсқа видеодан қайта жасалады (tools/matte.py, tools/audio.py)
+remotion/public/talk/
+remotion/public/fg/
+remotion/public/audio.wav
+# репозиторий ашық: бейне мен жинақ беттері жарияланбайды
+output/
+remotion/public/pages/
