@@ -1,0 +1,5 @@
+node_modules
+public/frames
+out
+__pycache__
+public/mix.wav
