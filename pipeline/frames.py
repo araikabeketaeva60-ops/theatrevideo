@@ -42,7 +42,9 @@ if __name__=='__main__':
     tr={}
     with Pool(4) as p:
         for r in p.imap_unordered(job,G): tr.update(r)
-    if not only:
+    if only:  # ішінара есептеу: бұрынғы трекингпен біріктіру
+        old=json.load(open(os.path.dirname(OUT)+'/../src/data.json')); tr={**{k:tuple(old['head'][k]) for k in range(old['total']) if old['frame'][k]==k},**tr}
+    if tr:
         N=T[-1]['end']; idx=[]; last=0
         for k in range(N):
             if k in tr: last=k

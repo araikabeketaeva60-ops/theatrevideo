@@ -1,6 +1,6 @@
 # theatrevideo — «Оқу мақсаты vs Сабақ мақсаты» Reels
 
-Remotion (React + three.js) жобасы: 1080×1920, 30 fps, ≈38 с.
+Remotion (React + three.js) жобасы: 1080×1920, 30 fps, ≈41 с.
 
 ## Рендер
 ```bash
@@ -15,7 +15,8 @@ npx remotion render src/index.ts Reel out/reel.mp4 --gl=swangle --crf=16
 2. `cd $S && python3 <repo>/pipeline/denoise.py` — шу тазалау
 3. `cd pipeline && python3 voice.py $S` — дауысты қиып жинау, EQ, компрессор
 4. `python3 frames.py $S $V` — түс, адам маскасы, бас трекингі
-5. `python3 audio.py $S` — музыка, SFX, ducking, мастеринг → `public/mix.wav`
+5. `python3 refine.py && python3 refine_left.py` — маска шетін тазалау
+6. `python3 audio.py $S` — музыка, SFX, ducking, мастеринг → `public/mix.wav`
 
 ## Негізгі файлдар
 - `pipeline/cuts.py` — монтаж тізімі (бастапқы таймкодтар)

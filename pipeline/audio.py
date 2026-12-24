@@ -82,7 +82,7 @@ for q in w['sents']:put(whoosh(.25,600,7000),q,-21,.12);put(pop(520),q+4,-17)
 put(whoosh(.4),895,-15,.24);put(thunk(),m['a']+3,-12);put(pop(520),m['plus'],-14);put(thunk(),m['b']+3,-12);put(riser(1.),m['res'],-17,1.);put(click(2100),m['eq'],-13)
 put(impact(),m['res'],-4);put(bell([1047,1318,1568,2093,2637],1.5,3,.05),m['res']+3,-14);put(spark(),m['res']+4,-21)
 put(whoosh(.55),988,-15,.33);put(bell([1318],.9,5),z['card']+4,-21);put(spark(),z['card']+6,-23)
-put(click(1400),z['plane']-5,-14);put(send(),z['plane'],-11);put(spark(),z['plane']+12,-21);put(bell([523,784,1047],1.6,2.5,.02),z['author'],-19);put(bass(1.6,90,38,0),z['author'],-13)
+put(click(1400),z['plane']-5,-14);put(send(),z['plane'],-11);put(spark(),z['plane']+12,-21);put(whoosh(.4),z['follow'],-17,.2);put(pop(420),z['follow']+4,-16);put(click(1700),z['tap'],-8);put(bell([784,1047,1318,1568],1.3,3.5,.05),z['tap']+2,-14);put(spark(),z['tap']+3,-20);put(bass(1.6,90,38,0),z['tap'],-12)
 fx=fx[:L]
 # ---- музыка: BPM негізгі ауысымдарға сәйкестендіріледі ----
 cuts=np.array([74,234,432,558,690,764,895,944,988])/30
@@ -106,7 +106,7 @@ def pluck(n,d=.4,br=2600):x=saw(mid(n),d)*.5+np.sin(2*np.pi*mid(n)*T(d));return 
 end=L/30*30/R;t0=off-B*4;bar=0;t=t0
 while t<end:
     root,ns=CH[(bar)%4]
-    lv=lambda x:0 if x<2.45 else 1 if x<14.4 else 2 if x<22.98 else .5 if x<25.45 else 3 if x<29.8 else 1.5 if x<31.45 else 3 if x<32.9 else 1 if x<36.6 else 0
+    lv=lambda x:0 if x<2.45 else 1 if x<14.4 else 2 if x<22.98 else .5 if x<25.45 else 3 if x<29.8 else 1.5 if x<31.45 else 3 if x<32.9 else 1 if x<L/R-1.3 else 0
     v=lv(t+B*2);add(pad(ns,B*4+.25),t,.30 if v<2 else .42)
     for q in range(16):
         x=t+q*B/4;v=lv(x+.01)
@@ -124,7 +124,7 @@ while t<end:
 mu=mu[:L];tt=np.arange(L)/R
 pump=np.ones(L)
 for k in kick_t:p=int(k*R);n=min(int(.26*R),L-p);pump[p:p+n]=np.minimum(pump[p:p+n],.55+.45*(np.arange(n)/(.26*R))**.7)
-gate=np.interp(tt,[0,.05,1.8,2.4,24.7,24.9,25.4,25.46,31.2,31.42,31.46,36.6,L/R],[.5,.7,.7,.0+.5,1,.25,.12,1,1,.35,1,1,.0]) 
+gate=np.interp(tt,[0,.05,1.8,2.4,24.7,24.9,25.4,25.46,31.2,31.42,31.46,L/R-1.3,L/R],[.5,.7,.7,.0+.5,1,.25,.12,1,1,.35,1,1,.0]) 
 mu=rev(mu,.12,0)[:L]*(pump*gate)[:,None];mu/=np.sqrt((mu**2).mean())
 # ---- микс ----
 vo,_=sf.read(S+'/an/voice.wav');vo=np.pad(vo,(0,max(0,L-len(vo))))[:L]
