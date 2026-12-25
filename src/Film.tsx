@@ -87,7 +87,7 @@ const Scarf: React.FC = () => { const f = useCurrentFrame(); const t = beat('sca
     : <><div style={{width: 1920, height: 1080, transform: `translate(0,0) scale(${z + p * .007})`, transformOrigin: `${ox}% 45%`, filter: fr ? 'brightness(1.08)' : undefined}}>{shown}</div><AbsoluteFill style={{background: 'linear-gradient(180deg,transparent 72%,rgba(30,20,90,.42))'}}/></>}
     {f < 240 && [0, 6].map((i, k) => <Ch key={i} c={`d${i}-dance`} t={t} x={[115, 1805][k] + c[0]} y={1090 + c[1] + (1 - sp(f - 24 - k * 10)) * 420} h={330} flip={!!k} sh={.3}/>)}
     {f >= 240 && f < 520 && <Parade f={f} a={244} y={1106} h={270} gap={135} v={11} />}
-    {f >= 480 && f < 666 && <Ch c="d2-dance" t={t} x={905 + c[0]} y={1130 + c[1] + (1 - sp(f - 490)) * 400} h={410}/>}
+    {f >= 400 && f < 666 && <Ch c="d2-dance" t={t} x={870 + c[0]} y={1130 + c[1] + (1 - sp(f - 402)) * 400} h={410}/>}
     {f >= 480 && f < 666 && <Magic c="qyz-dance" f={f} a={500} b={700} period={52} x={1770 + c[0]} y={1110 + c[1]} h={430}/>}
     {f >= 960 && f < 1200 && <><Ch c="hare-hop" t={t} x={130 + c[0]} y={1110 + c[1] + (1 - sp(f - 972)) * 400} h={330}/><Ch c="deer-hop" t={t} x={1800 + c[0]} y={1110 + c[1] + (1 - sp(f - 984)) * 420} h={360} flip/></>}
     {last && [3, 5, 1, 4].map((i, k) => <Ch key={i} c={`d${i}-dance`} t={t + (k % 2) * .5} x={[95, 270, 1655, 1825][k] + c[0]} y={[1086, 1120, 1120, 1086][k] + c[1] + (1 - sp(f - 1206 - k * 6)) * 420} h={310} flip={k > 1} sh={.3}/>)}
