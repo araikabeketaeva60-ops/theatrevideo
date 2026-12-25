@@ -1,0 +1,7 @@
+node_modules/
+public/v/
+public/ch/
+public/sc/
+public/mix.wav
+out/
+__pycache__/
