@@ -36,7 +36,7 @@ export const DynamicSubtitles: React.FC = () => {
     <div style={{textAlign: 'center', fontFamily: HEAD, fontWeight: 800, fontSize: i === 9 ? 56 : 62, lineHeight: 1.22, textWrap: 'balance', background: 'rgba(13,23,40,.86)', borderRadius: 30, padding: '14px 32px 18px', opacity: Math.min(1, p * 1.6), transform: `translateY(${mix(p, 22, 0)}px) scale(${mix(p, 0.94, 1)})`} as React.CSSProperties}>
       {line.map(([w, a], k) => {
         const key = w.startsWith('*'), on = fr >= f(out(a)) - 2, q = spr(fr, out(a) - 0.04, 12, 260);
-        return <span key={k}><span style={{display: 'inline-block', color: key && on ? '#F0CB86' : C.milk, opacity: on ? 1 : 0.42, transform: on && key ? `scale(${mix(q, 1.14, 1)})` : undefined}}>{w.replace('*', '')}</span>{k < line.length - 1 ? ' ' : ''}</span>;
+        return <span key={k}><span style={{display: 'inline-block', color: key && on ? '#F0CB86' : C.milk, opacity: on ? 1 : 0.42, transform: on && key ? `scale(${mix(q, 1.07, 1)})` : undefined}}>{w.replace('*', '')}</span>{k < line.length - 1 ? ' ' : ''}</span>;
       })}
     </div>
   </div>;

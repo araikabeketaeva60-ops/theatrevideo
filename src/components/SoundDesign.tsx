@@ -20,6 +20,6 @@ export const SFX: [string, number, number][] = [
 
 export const SoundDesign: React.FC = () => <>
   <Html5Audio src={a('voice')} />
-  <Html5Audio src={a('music')} volume={0.2} />
-  {SFX.map(([n, at, v], i) => <Sequence key={i} from={Math.max(0, f(at))} layout="none" name={n}><Html5Audio src={a(n)} volume={v} /></Sequence>)}
+  <Html5Audio src={a('music')} volume={0.17} />
+  {SFX.map(([n, at, v], i) => <Sequence key={i} from={Math.max(0, f(at))} layout="none" name={n}><Html5Audio src={a(n)} volume={v * 0.68} /></Sequence>)}
 </>;

@@ -47,8 +47,8 @@ export const Glitch: React.FC<{amount: number; children: ReactNode; style?: CSSP
   const j = Math.sin(Math.floor(fr / 2) * 12.9898) * 14 * amount, k = Math.abs(Math.sin(Math.floor(fr / 3) * 7.1)) * 65;
   return <div style={{position: 'relative', transform: `translateX(${j * 0.4}px)`, ...style}}>
     {children}
-    <div style={{position: 'absolute', inset: 0, transform: `translateX(${8 + j}px)`, clipPath: `inset(${k}% -5% ${Math.max(0, 78 - k)}% -5%)`, filter: 'hue-rotate(140deg) saturate(2)', opacity: 0.85}}>{children}</div>
-    <div style={{position: 'absolute', inset: 0, transform: `translateX(${-8 + j}px)`, clipPath: `inset(${(k + 38) % 85}% -5% ${Math.max(0, 48 - k)}% -5%)`, filter: 'hue-rotate(-60deg) saturate(2)', opacity: 0.85}}>{children}</div>
+    <div style={{position: 'absolute', inset: 0, transform: `translateX(${8 + j}px)`, clipPath: `inset(${k}% -5% ${Math.max(0, 88 - k)}% -5%)`, filter: 'sepia(1) saturate(2.2) brightness(1.15)', opacity: 0.9}}>{children}</div>
+    <div style={{position: 'absolute', inset: 0, transform: `translateX(${-8 + j}px)`, clipPath: `inset(${(k + 38) % 85}% -5% ${Math.max(0, 90 - ((k + 38) % 85))}% -5%)`, filter: 'sepia(1) hue-rotate(170deg) saturate(2.5)', opacity: 0.9}}>{children}</div>
   </div>;
 };
 

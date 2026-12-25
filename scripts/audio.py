@@ -80,7 +80,7 @@ for b in range(int(T/bar)+1):
 pump=1-.45*np.exp(-((np.arange(L)/R)%B)*9)
 e=np.zeros((L,2)); d=int(B*.75*R); e[d:]+=arp[:-d,::-1]*.35; e[2*d:]+=arp[:-2*d]*.15
 mus=(pad+bass)*pump[:,None]+arp+e+dr; mus=verb(mus,1.4,.12)[:N]
-env=np.abs(voice); w=int(.12*R); env=fftconvolve(env,np.hanning(w)/np.hanning(w).sum(),"same"); mus*=(1-.5*np.clip(env/.06,0,1))[:,None]
+env=np.abs(voice); w=int(.12*R); env=fftconvolve(env,np.hanning(w)/np.hanning(w).sum(),"same"); mus*=(1-.68*np.clip(env/.05,0,1))[:,None]
 f=int(.35*R); mus[-f:]*=np.linspace(1,0,f)[:,None]**1.5
-for c in 0,1: mus[:,c]-=.45*flt(mus[:,c],[900,3500],"band")     # место для голоса
+for c in 0,1: mus[:,c]-=.55*flt(mus[:,c],[300,3500],"band")     # место для голоса
 save("music",np.tanh(mus/np.abs(mus).max()*1.6),.8)
