@@ -78,14 +78,17 @@ export const Melt: React.FC<{children: React.ReactNode; x?: number; w: number; h
   return <div style={{position: 'absolute', left: x - w / 2, top: 0, width: w, height: h, overflow: 'hidden', WebkitMaskImage: m, maskImage: m}}><div style={{width: '100%', height: '100%', transform: `scale(${ip(f, [0, dur], [z0, z1])})`, transformOrigin: `50% ${oy}%`}}>{children}</div></div>; };
 export const Vig: React.FC<{a?: number}> = ({a = .5}) => <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 46%, rgba(255,214,150,.06) 0, transparent 45%, rgba(10,8,50,${a}) 100%)`}}/>;
 export const Rays: React.FC<{x: number; y: number; o: number}> = ({x, y, o}) => { const f = useCurrentFrame(); if (o <= 0) return null; return <AbsoluteFill style={{opacity: o, mixBlendMode: 'screen', background: `repeating-conic-gradient(from ${f * .22}deg at ${x}px ${y}px, rgba(255,214,130,.34) 0deg, rgba(255,214,130,0) 7deg, rgba(255,214,130,0) 13deg, rgba(255,214,130,.34) 20deg)`, WebkitMaskImage: `radial-gradient(circle at ${x}px ${y}px,#000 0,transparent 1000px)`}}/>; };
-/** Көлемді алтын мәтін */
-export const Gold: React.FC<{f: number; text: string; y: number; size: number; out?: number; font?: string; words?: boolean}> = ({f, text, y, size, out = 1e9, font = 'Lob'}) => { if (f < 0 || f > out + 16) return null; const W = text.split(' '); const o = ip(f, [out, out + 14], [1, 0]);
-  const ex = Math.max(3, Math.round(size / 17));
-  return <div style={{position: 'absolute', left: 0, width: 1920, top: y, textAlign: 'center', fontFamily: font, fontSize: size, lineHeight: 1.3, opacity: o, transform: `scale(${1 + f * .0004}) translateY(${ip(f, [out, out + 14], [0, -24])}px)`, whiteSpace: 'nowrap'}}>
-    {W.map((w, i) => { const g = f - i * 5, s = sp(g, 13); const base: React.CSSProperties = {display: 'inline-block', padding: '0 .12em'};
-      return <span key={i} style={{position: 'relative', display: 'inline-block', opacity: ip(g, [0, 7], [0, 1]), transform: `translateY(${(1 - s) * 60}px) scale(${.7 + .3 * s})`, filter: `drop-shadow(0 0 ${14 + 8 * Math.sin(f / 11)}px rgba(255,190,80,.65))`}}>
-        <span style={{...base, color: '#7a4208', textShadow: Array.from({length: ex}, (_, k) => `0 ${k + 1}px 0 ${k > ex * .6 ? '#5c2d05' : '#9a5a12'}`).join(',') + `,0 ${ex + 8}px 22px rgba(10,5,40,.75)`}}>{w}</span>
-        <span style={{...base, position: 'absolute', left: 0, top: 0, background: `linear-gradient(105deg,transparent ${-40 + (f * 2.2) % 190}%,rgba(255,255,255,.95) ${-30 + (f * 2.2) % 190}%,transparent ${-18 + (f * 2.2) % 190}%),linear-gradient(180deg,#fff6cf 12%,#ffd768 42%,#e79a26 62%,#ffe59a 88%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{w}</span></span>; })}</div>; };
+/** Көлемді алтын мәтін (canvas: рендерде сенімді) */
+export const Gold: React.FC<{f: number; text: string; y: number; size: number; out?: number; font?: string}> = ({f, text, y, size, out = 1e9, font = 'Lob'}) => { if (f < 0 || f > out + 16) return null;
+  const H = Math.ceil(size * 2.2), top = y - Math.round(size * .4), ex = Math.max(3, Math.round(size / 17));
+  return <Cv f={f} h={H} style={{top, opacity: ip(f, [out, out + 14], [1, 0]), transform: `scale(${1 + f * .0004}) translateY(${ip(f, [out, out + 14], [0, -24])}px)`}} draw={(g) => {
+    g.font = `${size}px ${font}`; g.textBaseline = 'alphabetic'; g.textAlign = 'center'; const W = text.split(' '), sp_ = size * .27, w = W.map((q) => g.measureText(q).width); const tot = w.reduce((a, b) => a + b, 0) + sp_ * (W.length - 1); let x = 960 - tot / 2; const base = H * .66;
+    const sh = -300 + (f * 26) % 3000;
+    W.forEach((q, i) => { const t = f - i * 5, s = sp(t, 13); const cx = x + w[i] / 2; x += w[i] + sp_; if (t <= 0) return; g.save(); g.globalAlpha = ip(t, [0, 7], [0, 1]); g.translate(cx, base + (1 - s) * 60); g.scale(.7 + .3 * s, .7 + .3 * s);
+      g.save(); g.shadowColor = 'rgba(10,5,40,.8)'; g.shadowBlur = 24; g.shadowOffsetY = ex + 8; g.fillStyle = '#5c2d05'; g.fillText(q, 0, 0); g.shadowColor = 'rgba(255,190,80,.75)'; g.shadowBlur = 26 + 10 * Math.sin(f / 11); g.shadowOffsetY = 0; g.fillText(q, 0, 0); g.restore();
+      for (let k = ex; k >= 1; k--) { g.fillStyle = k > ex * .6 ? '#5c2d05' : '#9a5a12'; g.fillText(q, 0, k); }
+      const gr = g.createLinearGradient(0, -size * .78, 0, size * .22); gr.addColorStop(0, '#fff6cf'); gr.addColorStop(.38, '#ffd768'); gr.addColorStop(.62, '#e79a26'); gr.addColorStop(1, '#ffe59a'); g.fillStyle = gr; g.fillText(q, 0, 0);
+      const l = sh - cx, sg = g.createLinearGradient(l - 90, -20, l + 90, 20); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.95)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillText(q, 0, 0); g.restore(); }); }}/>; };
 /** Сахналық ауысулар: әрқайсысы бөлек */
 export const Enter: React.FC<{kind: string; children: React.ReactNode; d?: number}> = ({kind, children, d = 17}) => { const f = useCurrentFrame(); const t = ip(f, [0, d], [0, 1], Easing.inOut(Easing.quad)); let st: React.CSSProperties = {}, ov: React.ReactNode = null;
   if (kind === 'cut' || f > d + 24) return <AbsoluteFill>{children}</AbsoluteFill>;
