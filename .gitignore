@@ -1,7 +1,10 @@
 node_modules/
 .cache/
-# медиа с лицом автора не публикуем в открытом репозитории
+# исходник и промежуточные медиа не публикуем
 public/video/
 public/audio/
 out/*
 !out/subtitles_kk.srt
+!out/reels_final.mp4
+!out/reels_clean.mp4
+!out/reels_cover.png
