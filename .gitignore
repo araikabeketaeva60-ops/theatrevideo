@@ -1,0 +1,6 @@
+node_modules/
+out/
+public/video.mp4
+.remotion/
+public/mix.wav
+__pycache__/
