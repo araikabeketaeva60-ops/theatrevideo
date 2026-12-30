@@ -1,0 +1,7 @@
+node_modules/
+out/
+media/
+public/shots/
+public/stills/
+public/audio/
+__pycache__/
