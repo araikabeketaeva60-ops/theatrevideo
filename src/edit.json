@@ -1,0 +1,24 @@
+{
+  "fps": 30,
+  "note": "in/out = frames of the 30 fps source; pic = picture cut offset vs sound cut (J-cut when > 0); tense = share of the muted 'tension' look; zoom = [from, to]",
+  "clips": [
+    {"id": "hook1",   "in": 36,   "out": 76,   "zoom": [1.04, 1.08], "tense": 0},
+    {"id": "hook2",   "in": 90,   "out": 153,  "zoom": [1.10, 1.13], "tense": 0, "punch": 0.03},
+    {"id": "hook3",   "in": 157,  "out": 192,  "zoom": [1.13, 1.15], "tense": 0},
+    {"id": "panic1",  "in": 214,  "out": 264,  "zoom": [1.05, 1.09], "tense": 1},
+    {"id": "panic2",  "in": 315,  "out": 412,  "zoom": [1.17, 1.22], "tense": 1, "pic": 3},
+    {"id": "panic3",  "in": 423,  "out": 477,  "zoom": [1.23, 1.26], "tense": 1},
+    {"id": "panic4",  "in": 488,  "out": 532,  "zoom": [1.13, 1.16], "tense": 1},
+    {"id": "humor1",  "in": 552,  "out": 588,  "zoom": [1.05, 1.07], "tense": 0.35},
+    {"id": "humor2",  "in": 594,  "out": 694,  "zoom": [1.13, 1.17], "tense": 0.35, "punch": 0.03},
+    {"id": "humor3",  "in": 706,  "out": 745,  "zoom": [1.24, 1.26], "tense": 0.35, "punch": 0.03},
+    {"id": "turn1",   "in": 754,  "out": 798,  "zoom": [1.04, 1.055], "tense": 0},
+    {"id": "turn2",   "in": 804,  "out": 832,  "zoom": [1.11, 1.13], "tense": 0},
+    {"id": "turn3",   "in": 844,  "out": 906,  "zoom": [1.05, 1.08], "tense": 0, "pic": 3},
+    {"id": "turn4",   "in": 914,  "out": 1058, "zoom": [1.12, 1.17], "tense": 0, "pic": 3},
+    {"id": "idea1",   "in": 1110, "out": 1231, "zoom": [1.06, 1.10], "tense": 0},
+    {"id": "idea2",   "in": 1249, "out": 1398, "zoom": [1.08, 1.20], "tense": 0},
+    {"id": "final1",  "in": 1422, "out": 1492, "zoom": [1.13, 1.15], "tense": 0},
+    {"id": "final2",  "in": 1518, "out": 1648, "zoom": [1.05, 1.09], "tense": 0, "pic": 3}
+  ]
+}
