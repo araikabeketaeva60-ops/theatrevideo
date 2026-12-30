@@ -41,8 +41,9 @@ for i in range(n):
     # cream wallpaper (B/R ~.65) wrongly glued to the outline is told apart from skin (B/R <.55); only within 45 px of the edge
     m = np.clip(r[1][0,0],0,1); q = x[...,2]/np.maximum(x[...,0],.05)
     inner = cv2.erode((m>.5).astype(np.float32), np.ones((91,91),np.uint8), borderValue=1)
-    wall = np.clip((q-.56)/.05,0,1)*np.clip((.86-q)/.05,0,1)*np.clip((x@L-.42)/.12,0,1)*(1-inner)*np.clip((680-yy)/40,0,1)  # head only, never collar or neck
-    r[1][0,0] = m*(1-cv2.dilate(cv2.morphologyEx(wall,cv2.MORPH_OPEN,np.ones((5,5),np.uint8)),np.ones((5,5),np.uint8)))
+    wall = np.clip((q-.56)/.05,0,1)*np.clip((.86-q)/.05,0,1)*np.clip((x@L-.56)/.08,0,1)*(1-inner)*np.clip((680-yy)/40,0,1)  # head only, never collar or neck
+    if f0+i < CL[-1]['in']-6: wall[:] = 0       # only the last clip needs it; elsewhere the matte is already clean
+    r[1][0,0] = m*(1-cv2.dilate(cv2.morphologyEx(wall,cv2.MORPH_OPEN,np.ones((7,7),np.uint8)),np.ones((5,5),np.uint8)))
     a = cv2.erode(np.clip((r[1][0,0]-.45)/.5,0,1), np.ones((5,5),np.uint8))   # pull the edge in so no bright wallpaper rim stays on the subject
     a = cv2.GaussianBlur(a,(0,0),2.2)[...,None]
     # premultiplied blur so the subject never bleeds a halo into the softened wallpaper
