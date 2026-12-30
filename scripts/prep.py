@@ -6,9 +6,11 @@ from multiprocessing import get_context
 from scipy.interpolate import PchipInterpolator
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EDL=json.load(open(f'{ROOT}/src/edl.json')); W,H=1080,1920
-FILES=dict(a46='a46.mov',b47='b47.mp4',c48='c48.mp4',d49='d49.mp4',e50='e50.mp4',f50='f50.mp4')
+FILES=dict(a46='a46.mov',b47='b47.mp4',c48='c48.mp4',d49='d49.mp4',e50='e50.mp4',f50='f50.mp4',
+  g372='g372_st.mp4',h374='h374_st.mp4',i375='i375_st.mp4',j376='j376_st.mp4',k625='k625_st.mp4')
 # ақ баланс (B,G,R) — дастарқанның бейтарап түсі бойынша
 WB=dict(a46=(1.0,1.0,1.0),b47=(1.0,1.0,1.0),c48=(1.0,1.0,1.0),d49=(1.02,1.0,1.02),e50=(1.10,1.0,.97),f50=(1.02,1.0,1.0))
+ARCH=dict(g372=(1.35,.80),h374=(1.35,.80),i375=(1.22,.84),j376=(1.08,.86),k625=(.95,.95))  # архив: экспозиция, гамма
 EXPO=dict(a46=.92,b47=.94,c48=.94,d49=.88,e50=.96,f50=.94)
 
 x=np.linspace(0,1,256,dtype=np.float32)
@@ -20,7 +22,8 @@ def curve(ch):  # B,G,R
 CURVES=[curve(c) for c in range(3)]
 LUM=np.float32([.0722,.7152,.2126])
 def grade(im,src):
-    lut=np.stack([np.interp(np.clip(x*WB[src][c]*EXPO[src],0,1),x,CURVES[c]) for c in range(3)],-1).astype(np.float32)
+    ex,gm=ARCH.get(src,(EXPO.get(src,1),1)); wb=WB.get(src,(1.,1.,1.))
+    lut=np.stack([np.interp(np.clip(x*wb[c]*ex,0,1)**gm,x,CURVES[c]) for c in range(3)],-1).astype(np.float32)
     f=cv2.LUT(im,lut[None]) if im.dtype==np.uint8 else im
     l=f@LUM; l=l[...,None]
     f=l+(f-l)*1.07
@@ -59,7 +62,7 @@ def run(i):
     mp=np.array(s['map']); f=PchipInterpolator(mp[:,0],mp[:,1])
     T=np.arange(n+1)/30; T=np.where(T<=mp[-1,0],f(np.minimum(T,mp[-1,0])),mp[-1,1]+(T-mp[-1,0])*f.derivative()(mp[-1,0]))
     media=sys.argv[1]; a=T[0]; path=f'{media}/{FILES[s["src"]]}'
-    dw,dh=(1080,1920) if s['src']=='a46' else (720,1280)
+    dw,dh=(1080,1920) if s['src'] in('a46','j376') else (720,1280)
     p=subprocess.Popen(['ffmpeg','-v','error','-threads','1','-ss',f'{a:.4f}','-i',path,'-an','-vf','fps=60,hqdn3d=1.2:1:4:4','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE,stdin=subprocess.DEVNULL)
     o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-threads','1','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','ultrafast','-crf','12','-g','10','-pix_fmt','yuv420p',f'{ROOT}/public/shots/{s["id"]}.mp4'],stdin=subprocess.PIPE)
     buf={};k=-1;last=None
