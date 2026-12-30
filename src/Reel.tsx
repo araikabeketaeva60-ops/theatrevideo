@@ -13,9 +13,9 @@ const RANGES = {
 if (typeof document !== "undefined") {
   const handle = delayRender("fonts");
   Promise.all(
-    [["Onest", "onest"], ["NotoSerifDisplay", "noto-serif-display"]].flatMap(([family, file]) =>
+    [["Onest", "onest"], ["Lora", "lora"]].flatMap(([family, file]) =>
       Object.entries(RANGES).map(async ([subset, unicodeRange]) => {
-        const face = new FontFace(family, `url(${staticFile(`${file}-${subset}-wght-normal.woff2`)}) format("woff2")`, { weight: "100 900", unicodeRange });
+        const face = new FontFace(family, `url(${staticFile(`${file}-${subset}-wght-normal.woff2`)}) format("woff2")`, { weight: family === "Lora" ? "400 700" : "100 900", unicodeRange });
         await face.load();
         document.fonts.add(face);
       })

@@ -41,7 +41,7 @@ type Def = Omit<Page, "words" | "from" | "to">;
 
 /** Every spoken word appears exactly once and in order: the text is checked against the transcript. */
 const DEFS: Def[] = [
-  { kind: "hero", lines: ["Оқушы сұрақ қойды…"], size: 84 },
+  { kind: "hero", lines: ["Оқушы сұрақ қойды…"], size: 80 },
   { kind: "hero", lines: ["Ал сіз жауабын", "білмейсіз."], gold: ["білмейсіз."], size: 88 },
   { kind: "hero", lines: ["Не істейсіз?"], size: 112 },
   { kind: "caption", lines: ["Бүкіл сынып", "сізге қарап отыр"], gold: ["қарап", "отыр"] },
@@ -55,16 +55,16 @@ const DEFS: Def[] = [
   { kind: "hero", lines: ["Таныс па?"], size: 132 },
   { kind: "caption", lines: ["Ал оның орнына"] },
   { kind: "hero", lines: ["«Керемет сұрақ!"], gold: ["«Керемет", "сұрақ!"], size: 108 },
-  { kind: "hero", lines: ["Бірақ нақты жауабын", "мен де білмей тұрмын."], gold: ["мен", "де"], size: 78 },
+  { kind: "hero", lines: ["Бірақ нақты жауабын", "мен де білмей тұрмын."], gold: ["мен", "де"], size: 68 },
   { kind: "hero", lines: ["Келесі сабаққа", "екеуміз де"], gold: ["екеуміз", "де"], size: 92 },
-  { kind: "hero", lines: ["осы сұрақтың жауабын", "іздеп тауып келейік»"], gold: ["іздеп", "тауып"], size: 78 },
+  { kind: "hero", lines: ["осы сұрақтың жауабын", "іздеп тауып келейік»"], gold: ["іздеп", "тауып"], size: 68 },
   { kind: "caption", lines: ["– десеңізші."] },
   { kind: "caption", lines: ["Оқушының алдында"] },
-  { kind: "strike", lines: ["ақталудың да,", "ұялып қызарудың да", "қажеті болмайды."], gold: ["қажеті", "болмайды."], size: 78 },
+  { kind: "strike", lines: ["ақталудың да,", "ұялып қызарудың да", "қажеті болмайды."], gold: ["қажеті", "болмайды."], size: 68 },
   { kind: "caption", lines: ["Оқушы да"] },
   { kind: "main", lines: ["«Білмеймін»", "деген сөздің", "ұят емес", "екенін"], gold: ["ұят", "емес"] },
   { kind: "caption", lines: ["түсінетін болады."], gold: ["түсінетін"] },
-  { kind: "hero", lines: ["Ал сіз мұндай жағдайда", "не істейсіз?"], gold: ["не", "істейсіз?"], size: 78 },
+  { kind: "hero", lines: ["Ал сіз мұндай жағдайда", "не істейсіз?"], gold: ["не", "істейсіз?"], size: 68 },
   { kind: "caption", lines: ["Парақшаға тіркеліп,"] },
   { kind: "comment", lines: ["пікірге өз ойыңызды", "жазып кетіңіз"] },
 ];

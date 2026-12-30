@@ -6,7 +6,7 @@ const GOLD = "#D6B57A";
 const IVORY = "#F7F4EE";
 const WHITE = "#FFFFFF";
 const NAVY = "16,28,48";
-const SERIF = "NotoSerifDisplay";
+const SERIF = "Lora";
 const SANS = "Onest";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const out = Easing.bezier(0.16, 1, 0.3, 1);
@@ -56,7 +56,7 @@ const Line: React.FC<{ p: Page; i: number; mode: Mode; color: string; style?: Re
 
 const shadow = `0 2px 22px rgba(${NAVY},.75), 0 1px 3px rgba(${NAVY},.6)`;
 const serif = (size: number): React.CSSProperties => ({
-  fontFamily: SERIF, fontWeight: 650, fontSize: size, lineHeight: 1.17, letterSpacing: "-0.005em", textShadow: shadow,
+  fontFamily: SERIF, fontWeight: 700, fontSize: size, lineHeight: 1.17, letterSpacing: "-0.005em", textShadow: shadow,
 });
 
 const Caption: React.FC<{ p: Page }> = ({ p }) => (
@@ -72,7 +72,7 @@ const Hero: React.FC<{ p: Page }> = ({ p }) => (
   <Box>
     {p.lines.map((l, i) => {
       // hook: the second half of the thought is set clearly larger than the first
-      const size = l === "білмейсіз." ? 150 : l === "не істейсіз?" ? 124 : p.size!;
+      const size = l === "білмейсіз." ? 146 : l === "не істейсіз?" ? 120 : p.size!;
       return <Line key={i} p={p} i={i} mode="mask" color={IVORY} style={serif(size)} />;
     })}
   </Box>
@@ -89,7 +89,7 @@ const Thought: React.FC<{ p: Page }> = ({ p }) => {
         <div style={{ position: "absolute", left: 96, top: -32, width: 24, height: 24, borderRadius: 24, ...glass }} />
         <div style={{ position: "absolute", left: 82, top: -58, width: 14, height: 14, borderRadius: 14, ...glass }} />
         {p.lines.map((_, i) => (
-          <Line key={i} p={p} i={i} mode="fade" color={IVORY} style={{ ...serif(70), fontWeight: 560, textShadow: "none" }} />
+          <Line key={i} p={p} i={i} mode="fade" color={IVORY} style={{ ...serif(70), fontWeight: 600, textShadow: "none" }} />
         ))}
       </div>
     </Box>
@@ -120,7 +120,7 @@ const Main: React.FC<{ p: Page }> = ({ p }) => {
   const f = useCurrentFrame() + p.from;
   const key = p.words[2][0].from;
   const glow = interpolate(f, [key - 2, key + 18], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) });
-  const small = { ...serif(66), fontWeight: 560 };
+  const small = { ...serif(62), fontWeight: 600 };
   return (
     <Box top={1262}>
       <div style={{ position: "absolute", left: -110, right: -110, top: 10, bottom: -40, opacity: 0.34 * glow, background: "radial-gradient(ellipse 50% 50% at 50% 55%, rgba(214,181,122,.9), rgba(214,181,122,0))" }} />
@@ -129,7 +129,7 @@ const Main: React.FC<{ p: Page }> = ({ p }) => {
         <Line p={p} i={1} mode="mask" color={IVORY} style={small} />
       </div>
       <Line p={p} i={2} mode="mask" color={GOLD}
-        style={{ ...serif(168), textTransform: "uppercase", lineHeight: 1.08, letterSpacing: "0.005em", position: "relative", transform: `scale(${0.985 + 0.015 * glow})`, textShadow: `0 0 ${46 * glow}px rgba(214,181,122,.42), ${shadow}` }} />
+        style={{ ...serif(146), textTransform: "uppercase", lineHeight: 1.08, letterSpacing: "0.005em", position: "relative", transform: `scale(${0.985 + 0.015 * glow})`, textShadow: `0 0 ${46 * glow}px rgba(214,181,122,.42), ${shadow}` }} />
       <Line p={p} i={3} mode="mask" color={IVORY} style={{ ...small, position: "relative" }} />
     </Box>
   );
