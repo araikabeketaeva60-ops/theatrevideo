@@ -1,0 +1,42 @@
+{
+  "fps": 30,
+  "duration": 755,
+  "shots": [
+    {"id": "hook-open",  "file": "author",       "from": 0,   "to": 23,  "src": 1.40},
+    {"id": "hook-say",   "file": "author",       "from": 23,  "to": 71,  "src": 5.76},
+    {"id": "hook-three", "file": "author",       "from": 71,  "to": 104, "src": 8.02},
+    {"id": "p1-write",   "file": "writing-4953", "from": 104, "to": 150, "src": 1.0},
+    {"id": "p1-say",     "file": "author",       "from": 150, "to": 194, "src": 11.86},
+    {"id": "p1-close",   "file": "author",       "from": 194, "to": 253, "src": 13.72},
+    {"id": "p2-book",    "file": "book-50731",   "from": 253, "to": 308, "src": 0.35},
+    {"id": "p2-tea",     "file": "tea-100252",   "from": 308, "to": 336, "src": 1.0},
+    {"id": "p2-say",     "file": "author",       "from": 336, "to": 408, "src": 19.327},
+    {"id": "p3-window",  "file": "window-3977",  "from": 408, "to": 430, "src": 2.0},
+    {"id": "p3-say",     "file": "author",       "from": 430, "to": 466, "src": 22.56},
+    {"id": "p3-gaze",    "file": "author",       "from": 466, "to": 642, "src": 24.44},
+    {"id": "end-ask",    "file": "author",       "from": 642, "to": 713, "src": 30.96},
+    {"id": "end-smile",  "file": "author",       "from": 713, "to": 755, "src": 38.92}
+  ],
+  "voice": [
+    {"at": 9,   "src": 4.50,  "end": 5.05},
+    {"at": 23,  "src": 5.76,  "end": 7.36},
+    {"at": 71,  "src": 8.02,  "end": 9.12},
+    {"at": 116, "src": 10.04, "end": 10.95},
+    {"at": 150, "src": 11.86, "end": 13.33},
+    {"at": 194, "src": 13.72, "end": 15.40},
+    {"at": 268, "src": 16.36, "end": 17.45},
+    {"at": 310, "src": 18.46, "end": 21.70},
+    {"at": 430, "src": 22.56, "end": 23.76},
+    {"at": 466, "src": 24.44, "end": 30.30},
+    {"at": 642, "src": 30.96, "end": 33.36}
+  ],
+  "subtitles": [
+    {"voice": 4, "in": 11.90, "out": 13.33, "lines": ["Өзгенің пікірін тыңдап,"]},
+    {"voice": 5, "in": 13.76, "out": 15.55, "lines": ["өзімнің арманымнан", "бас тартпау."]},
+    {"voice": 7, "in": 18.52, "out": 20.44, "lines": ["Уақытымды тек қана", "жұмысқа емес,"]},
+    {"voice": 7, "in": 20.74, "out": 21.76, "lines": ["өзіме арнау."]},
+    {"voice": 9, "in": 24.56, "out": 25.92, "lines": ["Келесі Жаңа жылда"]},
+    {"voice": 9, "in": 25.94, "out": 28.60, "lines": ["бүгінгі өзіме *рақмет*", "айтатындай өмір сүру."]},
+    {"voice": 9, "in": 29.36, "out": 30.30, "lines": ["Ал сіз ше?"]}
+  ]
+}
