@@ -66,12 +66,12 @@ export async function local(url: string, init?: RequestInit): Promise<Response> 
 export function install() {
   const net = window.fetch.bind(window);
   window.fetch = async (i, init) => { const u = typeof i === "string" ? i : i instanceof URL ? i.href : i.url; if (u.startsWith("/api/")) return local(u, init); const m = u.match(/\/(?:models|img)\/[\w./-]+$/); const b = m && !u.startsWith("blob:") && blob(m[0]); return b ? new Response(b) : net(i, init); };
-  // /api/… сілтемелері: құжатты осы жерде жасап, жаңа қойындыда ашады не жүктейді
+  // data-api батырмалары: құжатты осы жерде жасап, жаңа қойындыда ашады не жүктейді
   document.addEventListener("click", async (e) => {
-    const a = (e.target as Element).closest?.("a"); const h = a?.getAttribute("href");
-    if (h === "#main") { e.preventDefault(); document.getElementById("main")?.focus(); return; }
-    if (!a || !h?.startsWith("/api/")) return; e.preventDefault(); if (a.dataset.busy) return; a.dataset.busy = "1";
-    const w = a.target === "_blank" ? window.open("", "_blank") : null; if (w) w.document.body.textContent = "Құжат дайындалып жатыр…"; toast("Құжат дайындалып жатыр…");
+    const t = e.target as Element;
+    if (t.closest?.('a[href="#main"]')) { e.preventDefault(); document.getElementById("main")?.focus(); return; }
+    const a = t.closest?.<HTMLElement>("[data-api]"), h = a?.dataset.api; if (!a || !h || a.dataset.busy) return; a.dataset.busy = "1";
+    const w = a.dataset.open ? window.open("", "_blank") : null; try { if (w) w.document.body.textContent = "Құжат дайындалып жатыр…"; } catch { /* кей браузер бос бетке жазғызбайды */ } toast("Құжат дайындалып жатыр…");
     try {
       const r = await local(h); if (!r.ok) throw new Error((await r.json()).error);
       const name = r.headers.get("content-disposition")?.match(/filename="(.+?)"/)?.[1] ?? "file"; const url = URL.createObjectURL(await r.blob());
