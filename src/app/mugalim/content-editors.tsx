@@ -1,0 +1,43 @@
+"use client";
+import { useEffect, useState } from "react"; import { Trash2 } from "lucide-react"; import { Label, PdfLinks } from "@/components/ui"; import { call } from "@/components/workspace"; import { FIELDS, KIND_LABEL, skills } from "@/lib/shared"; import type { Diagnostics, DiagTask, FieldKey, Source } from "@/lib/types";
+function useContent<T>(key: string) {
+  const [v, setV] = useState<T | null>(null), [msg, setMsg] = useState(""), [dirty, setDirty] = useState(false);
+  useEffect(() => { call<T>(`/api/teacher/content/${key}`).then(setV, (e) => setMsg(e.message)); }, [key]);
+  return { v, dirty, msg, set: (x: T) => { setV(x); setDirty(true); setMsg(""); }, save: async (x: T) => { setMsg("Сақталып жатыр…"); try { setV(await call<T>(`/api/teacher/content/${key}`, "PUT", x)); setDirty(false); setMsg("Сақталды"); } catch (e) { setMsg((e as Error).message); } } };
+}
+const Bar = ({ c, on }: { c: { dirty: boolean; msg: string }; on: () => void }) => <div className="sticky bottom-0 z-10 mt-6 flex items-center gap-5 border-t border-gold/40 bg-deep py-4"><button className="btn btn-gold" disabled={!c.dirty} onClick={on}>Сақтау</button><span role="status" className="text-gold">{c.msg || (c.dirty ? "Сақталмаған өзгеріс бар" : "")}</span></div>;
+export function Diagnostic() {
+  const c = useContent<Diagnostics>("diagnostics"); const [v, setV] = useState<"a" | "b">("a"); if (!c.v) return <p role="status" className="py-10 text-gold">{c.msg || "Жүктелуде…"}</p>;
+  const d = c.v, list = d[v], L = { a: "А", b: "Б" }; const up = (l: DiagTask[]) => c.set({ ...d, [v]: l }); const ed = (i: number, p: Partial<DiagTask>) => up(list.map((t, j) => (j === i ? { ...t, ...p } : t)));
+  return (
+    <div><h2 className="text-3xl">Диагностикалық тапсырмалар</h2><p className="mt-3 max-w-[72ch] text-ivory/85">Бастапқы және қорытынды диагностика мұражай жабық кезде, қағазда өткізіледі. Тапсырмалар мен кілттер оқушыға ешбір бетте көрінбейді.</p>
+      {!d.a.length && !d.b.length && <div className="mt-5 rounded-lg border-2 border-dashed border-gold/60 p-5"><p className="font-serif text-xl">Қосымша Б мәтіні әлі енгізілмеген</p><p className="mt-1">Ғылыми жобаның Word құжатындағы А және Б нұсқаларын төменге дәл көшіріп салыңыз. Енгізілген соң баспа нұсқасы ашылады.</p></div>}
+      <div className="mt-6 flex flex-wrap items-center gap-3" role="tablist">{(["a", "b"] as const).map((x) => <button key={x} role="tab" aria-selected={v === x} onClick={() => setV(x)} className="btn btn-line aria-selected:border-gold aria-selected:bg-gold/20">{L[x]} нұсқасы ({d[x].length})</button>)}{list.length > 0 && !c.dirty && <><PdfLinks path={`diagnostic/${v}`} /><a className="btn btn-line" href={`/api/pdf/keys/${v}`} target="_blank" rel="noreferrer">Жауап кілті</a></>}</div>
+      <label className="mt-6 block"><Label hint="екі нұсқаға ортақ">Нұсқаулық</Label><textarea rows={2} className="field" value={d.instructions} onChange={(e) => c.set({ ...d, instructions: e.target.value })} /></label>
+      <ol className="mt-6 space-y-6">{list.map((t, i) => <li key={i} className="grid gap-4 border-t border-gold/30 pt-5 md:grid-cols-[1.4fr_1fr]"><label><Label>{i + 1}-тапсырма</Label><textarea rows={4} className="field" value={t.text} onChange={(e) => ed(i, { text: e.target.value })} /></label><div className="space-y-3"><label className="block"><Label>Жауап кілті не бағалау критерийі</Label><textarea rows={2} className="field" value={t.key} onChange={(e) => ed(i, { key: e.target.value })} /></label><div className="flex items-end gap-3"><label className="flex-1"><Label>Дағды</Label><select className="field bg-navy" value={t.skill} onChange={(e) => ed(i, { skill: +e.target.value })}>{skills.map((s, k) => <option key={s} value={k}>{s}</option>)}</select></label><button className="grid size-12 place-items-center text-[#ffb4a1]" aria-label={`${i + 1}-тапсырманы алып тастау`} onClick={() => up(list.filter((_, j) => j !== i))}><Trash2 size={19} /></button></div></div></li>)}</ol>
+      <button className="btn btn-line mt-6" onClick={() => up([...list, { skill: Math.min(list.length, 4), text: "", key: "" }])}>Тапсырма қосу</button><Bar c={c} on={() => c.save(d)} /></div>);
+}
+export function parseSources(raw: string): Source[] {
+  // Нөмірленген тізім болса, нөмір бойынша; болмаса, әр жол – бір дереккөз
+  const ls = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean); const num = /^\[?\d{1,2}[.)\]]\s*/; const out: string[] = [];
+  const numbered = ls.length > 0 && num.test(ls[0]);
+  for (const l of ls) if (!numbered || num.test(l)) out.push(l.replace(num, "")); else out[out.length - 1] += " " + l;
+  return out.map((c) => ({ citation: c, url: (c.match(/https?:\/\/[^\s)]+/)?.[0] ?? "").replace(/[.,;]+$/, ""), topic: "" }));
+}
+export function ContentEditor() { return <div className="space-y-16"><Sources /><Passports /></div>; }
+function Sources() {
+  const c = useContent<Source[]>("sources"); const [raw, setRaw] = useState(""); if (!c.v) return <p role="status" className="text-gold">{c.msg || "Жүктелуде…"}</p>; const l = c.v; const ed = (i: number, p: Partial<Source>) => c.set(l.map((s, j) => (j === i ? { ...s, ...p } : s)));
+  return (
+    <section><h2 className="text-3xl">Ғылыми дереккөздер <span className="text-gold">{l.length}/18</span></h2><p className="mt-3 max-w-[72ch] text-ivory/85">Word құжатындағы пайдаланылған әдебиеттер тізімін түгел көшіріп, осында қойыңыз. Жүйе оны жеке жолдарға бөліп, сілтемелерін табады.</p>
+      <label className="mt-4 block"><Label>Тізімді қою</Label><textarea rows={5} className="field" value={raw} onChange={(e) => setRaw(e.target.value)} /></label><button className="btn btn-line mt-3" disabled={!raw.trim()} onClick={() => { const p = parseSources(raw); if (l.length + p.length > 18) { alert(`Барлығы ${l.length + p.length} жол шықты, ал тізім 18 дереккөзге арналған. Артық жолдарды алып тастаңыз.`); return; } c.set([...l, ...p]); setRaw(""); }}>Тізімге бөлу</button>
+      <ol className="mt-6 space-y-5">{l.map((s, i) => <li key={i} className="grid gap-3 border-t border-gold/30 pt-4 md:grid-cols-[1fr_260px_48px]"><label><Label>{i + 1}. Библиографиялық сипаттама</Label><textarea rows={3} className="field" value={s.citation} onChange={(e) => ed(i, { citation: e.target.value })} /></label><div className="space-y-2"><label className="block"><Label>Сілтеме</Label><input className="field" placeholder="https://" value={s.url} onChange={(e) => ed(i, { url: e.target.value.trim() })} /></label><label className="block"><Label>Тақырып</Label><input className="field" value={s.topic} onChange={(e) => ed(i, { topic: e.target.value })} /></label></div><button className="grid size-12 place-items-center self-end text-[#ffb4a1]" aria-label={`${i + 1}-дереккөзді алып тастау`} onClick={() => c.set(l.filter((_, j) => j !== i))}><Trash2 size={19} /></button></li>)}</ol>
+      {l.length < 18 && <button className="btn btn-line mt-5" onClick={() => c.set([...l, { citation: "", url: "", topic: "" }])}>Дереккөз қосу</button>}<Bar c={c} on={() => c.save(l)} /></section>);
+}
+type PV = Record<string, { name?: string; locator: string; passport: Record<FieldKey, string> }>;
+function Passports() {
+  const c = useContent<PV>("passports"); if (!c.v) return null; const v = c.v; const strip = Object.fromEntries(Object.entries(v).map(([k, { locator, passport }]) => [k, { locator, passport }]));
+  return (
+    <section><h2 className="text-3xl">Паспорт мәтіндері</h2><div className="mt-4 max-w-[74ch] rounded-lg border-2 border-dashed border-gold/60 p-5"><p className="font-serif text-xl">Word құжатымен салыстырыңыз</p><p className="mt-1">Ақ киіз үйдің, кебеженің және тігін машинасының «Баяндау тәсілі», «Жады мағынасы», «Дерек шегі» жолдары техникалық тапсырмада берілмеген. Олар платформада алдын ала тұжырымдалды және жоба авторының растауын қажет етеді.</p></div>
+      {Object.entries(v).map(([slug, a]) => <details key={slug} className="mt-4 border-b border-gold/30 pb-4"><summary className="min-h-11 py-2 font-serif text-xl hover:text-gold">{a.name}</summary><div className="mt-3 grid gap-4 md:grid-cols-2"><label className="md:col-span-2"><Label>Мәтіндік локатор</Label><input className="field" value={a.locator} onChange={(e) => c.set({ ...v, [slug]: { ...a, locator: e.target.value } })} /></label>{FIELDS.map((f) => <label key={f.key}><Label hint={KIND_LABEL[f.kind]}>{f.title}</Label><textarea rows={2} className="field" value={a.passport[f.key]} onChange={(e) => c.set({ ...v, [slug]: { ...a, passport: { ...a.passport, [f.key]: e.target.value } } })} /></label>)}</div></details>)}
+      <Bar c={c} on={() => c.save(strip as PV)} /></section>);
+}

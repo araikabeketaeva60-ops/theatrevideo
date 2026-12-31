@@ -1,0 +1,9 @@
+import type { Metadata } from "next"; import Link from "next/link"; import { project, skills, stages } from "@/lib/shared"; import { Rule } from "@/components/ui";
+export const metadata: Metadata = { title: "Ғылыми жоба туралы" };
+export default function Page() {
+  return <div className="wrap max-w-[1080px]! pt-12"><p className="text-gold">{project.contest}</p><h1 className="mt-3 text-[clamp(1.9rem,4vw,3.3rem)]">{project.topic}</h1><Rule className="mt-6 max-w-md" />
+    <p className="mt-8 font-serif text-2xl text-gold">{project.question}</p><div className="mt-6 max-w-[70ch] space-y-4 text-lg">{project.about.map((t) => <p key={t}>{t}</p>)}</div>
+    <div className="mt-12 grid gap-10 md:grid-cols-2"><section><h2 className="text-3xl">Зерттеу материалы</h2><p className="mt-3">{project.primary.author}, «{project.primary.work}» романы, «{project.primary.chapter}» тарауы, {project.primary.edition}, {project.primary.pages}.</p><p className="mt-3 text-ivory/80">Аудитория: {project.audience}.</p></section><section><h2 className="text-3xl">Зерттеу моделі</h2><ol className="mt-3 list-decimal space-y-1 pl-6 marker:text-gold">{stages.map((s) => <li key={s.n}>{s.action}</li>)}</ol></section></div>
+    <section className="paper mt-12 p-6 md:p-10"><h2 className="text-3xl">Тәжірибе қалай өтеді</h2><ul className="mt-4 space-y-3">{project.experiment.map((t) => <li key={t}>{t}</li>)}</ul><h3 className="mt-6 text-xl">Бағаланатын бес дағды</h3><p className="mt-1">{skills.join(", ")}. Әрқайсысы 0–2 балл, барлығы 10 балл.</p><p className="mt-3">Жеке өсім = қорытынды балл − бастапқы балл. Нәтиже енгізілгенше платформа ешбір сан көрсетпейді.</p></section>
+    <div className="mt-10 flex flex-wrap gap-3"><Link className="btn btn-gold" href="/zhadigerler">Мұражайға кіру</Link><Link className="btn btn-line" href="/derekqor?bolim=derekkoz">Дереккөздер</Link></div></div>;
+}

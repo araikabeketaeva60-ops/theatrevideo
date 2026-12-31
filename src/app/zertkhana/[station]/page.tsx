@@ -1,0 +1,4 @@
+import type { Metadata } from "next"; import { notFound } from "next/navigation"; import { artifacts, stations } from "@/lib/content"; import { StationView } from "./station";
+type P = { params: Promise<{ station: string }> };
+export async function generateMetadata({ params }: P): Promise<Metadata> { const { station } = await params; return { title: stations().find((s) => s.slug === station)?.title ?? "Станция" }; }
+export default async function Page({ params }: P) { const { station } = await params; const list = stations(); const i = list.findIndex((s) => s.slug === station); if (i < 0) notFound(); return <StationView key={station} s={list[i]} next={list[i + 1] ? { slug: list[i + 1].slug, title: list[i + 1].title } : null} items={artifacts().map((a) => ({ slug: a.slug, name: a.name, image: a.image }))} />; }

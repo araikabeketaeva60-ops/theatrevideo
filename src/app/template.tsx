@@ -1,0 +1,1 @@
+export default function Template({ children }: { children: React.ReactNode }) { return <><div className="curtain fixed inset-0 z-30 bg-deep" aria-hidden /><div className="page-in">{children}</div></>; }

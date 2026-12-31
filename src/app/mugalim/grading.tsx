@@ -1,0 +1,34 @@
+"use client";
+import { useState } from "react"; import { Label } from "@/components/ui"; import { call } from "@/components/workspace"; import { gain, fmt, total } from "@/lib/analytics"; import { skills, stages } from "@/lib/shared"; import type { Entry, Participant, Phase, Review, Scores } from "@/lib/types"; import type { Data, PanelCtx } from "./panel"; import { GRP } from "./sections";
+export function Grading({ c, d }: { c: PanelCtx; d: Data }) {
+  const [ph, setPh] = useState<Phase>("pre"); const [msg, setMsg] = useState("");
+  const put = async (p: Participant, i: number, val: number | null) => {
+    const scores = p[ph].map((x, k) => (k === i ? val : x)) as Scores; const old = d;
+    c.setData({ ...d, participants: d.participants.map((x) => (x.id === p.id ? { ...x, [ph]: scores } : x)) }); setMsg("Сақталып жатыр…");
+    if (await c.act(() => call("/api/teacher/grades", "PUT", { pid: p.id, phase: ph, scores }))) setMsg("Сақталды"); else { c.setData(old); setMsg(""); }
+  };
+  return (
+    <div><div className="flex flex-wrap items-center gap-3"><h2 className="mr-auto text-3xl">Диагностика балдары</h2><div className="flex gap-2" role="tablist">{([["pre", "Бастапқы"], ["post", "Қорытынды"]] as const).map(([k, t]) => <button key={k} role="tab" aria-selected={ph === k} onClick={() => setPh(k)} className="btn btn-line aria-selected:border-gold aria-selected:bg-gold aria-selected:text-[#1d1408]">{t}</button>)}</div></div>
+      <p className="mt-3 text-ivory/80">Әр дағды 0–2 балл. Енгізілмеген ұяшық 0 емес, «дерек жоқ» болып қалады. <span role="status" className="ml-2 text-gold">{msg}</span></p>
+      <div className="mt-5 max-h-[75vh] overflow-auto rounded-xl border border-gold/40"><table className="w-full min-w-[860px] border-collapse text-center"><thead className="sticky top-0 z-10 bg-[#2b2419]"><tr>{["Код", "Топ", ...skills, "Жалпы", "Өсім"].map((h) => <th key={h} className="px-2 py-3 text-sm font-medium">{h}</th>)}</tr></thead><tbody>{d.participants.map((p) => { const t = total(p[ph]); return <tr key={p.id} className="border-t border-gold/20 hover:bg-gold/5"><th scope="row" className="py-2 font-serif text-lg font-semibold">{p.code}</th><td className="text-sm">{GRP[p.grp]}</td>{p[ph].map((v, i) => <td key={i} className="p-1.5"><select aria-label={`${p.code}, ${skills[i]}`} value={v ?? ""} onChange={(e) => put(p, i, e.target.value === "" ? null : +e.target.value)} className={`min-h-11 w-18 rounded border bg-navy text-center [text-align-last:center] ${v === null ? "border-dashed border-gold/40 text-ivory/70" : "border-gold/70 font-semibold"}`}><option value="">—</option><option>0</option><option>1</option><option>2</option></select></td>)}<td className="font-semibold">{t === null ? <span className="text-sm font-normal text-ivory/70">Дерек жоқ</span> : `${t}/10`}</td><td>{fmt(gain(p), true)}</td></tr>; })}</tbody></table></div>
+      <Works d={d} c={c} /></div>);
+}
+const LAB: Record<string, string> = { I: "Мәтін детективі", II: "Салыстыру зертханасы", III: "Факт әлде интерпретация?", IV: "Көркемдік құпия" };
+const NAMES: Record<string, string> = { "kiiz-uy": "Ақ киіз үй", kebezhe: "Кебеже", "tigin-mashinasy": "Аяқ тігін машинасы", "sandugash-sandyq": "Сандуғаш сандық" };
+const F: Record<string, string> = { text: "Жауап", evidence: "Дәлел", page: "Бет", common: "Ортақ", diff: "Айырмашылық", conclusion: "Тұжырым", change: "Өзгеріс" };
+const title = (e: Entry) => e.kind === "lab" ? LAB[e.ref] : e.kind === "dialog" ? e.ref.split("|").map((s) => NAMES[s]).join(" – ") : (([s, n]) => `${NAMES[s]}: ${stages[+n - 1].title}`)(e.ref.split(":"));
+function Works({ d, c }: { d: Data; c: PanelCtx }) {
+  const has = d.participants.filter((p) => p.workspaceId); const [cur, setCur] = useState<{ p: Participant; entries: Entry[]; reviews: Review[] } | null>(null);
+  const open = (id: number) => c.act(async () => { const p = has.find((x) => x.id === id)!; setCur({ p, ...(await call<{ entries: Entry[]; reviews: Review[] }>(`/api/teacher/workspace/${p.workspaceId}`)) }); });
+  const list = cur?.entries.filter((e) => ["lab", "dialog", "stage"].includes(e.kind)) ?? [];
+  return (
+    <section className="mt-14"><h2 className="text-3xl">Ашық жауаптарға пікір</h2><p className="mt-2 max-w-[70ch] text-ivory/80">Зертхана, диалог және бес кезеңдік зерттеу жауаптары – жаттығу. Мұндағы баға диагностика балына қосылмайды.</p>
+      {has.length ? <label className="mt-4 block max-w-xs"><Label>Қатысушы</Label><select className="field bg-navy" value={cur?.p.id ?? ""} onChange={(e) => e.target.value && open(+e.target.value)}><option value="">Таңдаңыз</option>{has.map((p) => <option key={p.id} value={p.id}>{p.code}</option>)}</select></label> : <p className="mt-4">Мұражайға кірген қатысушы әзірге жоқ.</p>}
+      {cur && (list.length ? <ul className="mt-6 space-y-6">{list.map((e) => <Item key={cur.p.id + e.kind + e.ref} e={e} ws={cur.p.workspaceId!} r={cur.reviews.find((r) => r.ref === `${e.kind}:${e.ref}`)} />)}</ul> : <p className="mt-4">Бұл қатысушы әлі жауап сақтаған жоқ.</p>)}</section>);
+}
+function Item({ e, ws, r }: { e: Entry; ws: number; r?: Review }) {
+  const [score, setScore] = useState<number | null>(r?.score ?? null), [comment, setComment] = useState(r?.comment ?? ""), [msg, setMsg] = useState("");
+  const rows: [string, string][] = e.kind === "lab" && e.ref === "III" ? [["Нәтиже", `${e.data.correct}/${e.data.total} дұрыс (автоматты тексеру)`]] : Object.entries(e.data).flatMap(([k, v]): [string, string][] => (k === "items" ? Object.entries(v as Record<string, any>).map(([s, x]) => [NAMES[s], [x.change, x.evidence, x.page && `${x.page}-бет`].filter(Boolean).join(" · ")]) : F[k] && v ? [[F[k], String(v)]] : k === "a" || k === "b" ? [["Жәдігер", NAMES[v as string]]] : []));
+  return <li className="frame p-5 md:p-6"><h3 className="text-xl text-gold">{title(e)}</h3><dl className="mt-2 grid gap-x-5 gap-y-1 sm:grid-cols-[150px_1fr]">{rows.map(([k, v], i) => <div key={i} className="contents"><dt className="text-ivory/70">{k}</dt><dd className="mb-1 whitespace-pre-wrap">{v}</dd></div>)}</dl>
+    {!(e.kind === "lab" && e.ref === "III") && <form className="mt-4 grid items-end gap-3 sm:grid-cols-[120px_1fr_auto]" onSubmit={async (x) => { x.preventDefault(); try { await call("/api/teacher/reviews", "PUT", { ws, ref: `${e.kind}:${e.ref}`, score, comment }); setMsg("Сақталды"); } catch (y) { setMsg((y as Error).message); } }}><label><Label>Баға</Label><select className="field bg-navy" value={score ?? ""} onChange={(x) => setScore(x.target.value === "" ? null : +x.target.value)}><option value="">—</option><option>0</option><option>1</option><option>2</option></select></label><label><Label>Пікір</Label><input className="field" value={comment} onChange={(x) => { setComment(x.target.value); setMsg(""); }} /></label><button className="btn btn-line">Пікірді сақтау</button><span role="status" className="text-gold sm:col-span-3">{msg}</span></form>}</li>;
+}

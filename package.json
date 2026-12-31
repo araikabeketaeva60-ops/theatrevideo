@@ -1,0 +1,45 @@
+{
+  "name": "zhady-sandygy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "teacher:password": "node scripts/set-password.mjs",
+    "test": "node --test tests/unit.test.mjs tests/api.test.mjs",
+    "test:e2e": "node tests/e2e.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^6.0.1",
+    "@fontsource-variable/noto-serif-display": "^6.0.2",
+    "@fontsource-variable/source-serif-4": "^6.0.3",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "framer-motion": "^15.1.0",
+    "lucide-react": "^1.98.0",
+    "next": "^16.5.3",
+    "pdfmake": "^0.3.16",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "server-only": "^0.0.1",
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}
