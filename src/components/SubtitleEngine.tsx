@@ -8,7 +8,7 @@ export const SubtitleEngine = () => {
   const i = captionTrack.findIndex((c) => c.display && f >= c.from - 1 && f < c.to);
   if (i < 0) return null;
   const c = captionTrack[i];
-  const light = splitProgress(f) > 0.4; // ашық фондағы субтитр
+  const light = splitProgress(f) > 0.75; // ашық фондағы субтитр
   const p = ramp(f, c.from - 1, 8) * (1 - ramp(f, c.to - 3, 3));
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top: light ? 1424 : 1408, height: 140, display: 'flex', flexDirection: 'column', justifyContent: 'center', textAlign: 'center', fontSize: 56, lineHeight: 1.22, fontWeight: 600, color: light ? color.navy : color.white, textShadow: light ? 'none' : '0 2px 18px rgba(16,28,48,.55)', ...enter(p)}}>

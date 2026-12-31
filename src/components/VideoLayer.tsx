@@ -23,7 +23,10 @@ const SHOTS: [number, number, number][] = [
 
 export const SPLIT_IN = at(18.38);
 export const SPLIT_OUT = seg('daily').end - 5;
-const PANEL = {x: 60, y: 120, w: 960, h: 690, r: 36};
+const PANEL = {x: 36, y: 158, w: 907, h: 1212, r: 36};
+const PANEL_VIDEO = {s: 0.84, x: 36, y: -190};
+/** Бейне координатасы → панель ашық кездегі экран координатасы */
+export const toPanel = (x: number, y: number) => [PANEL_VIDEO.x + x * PANEL_VIDEO.s, PANEL_VIDEO.y + y * PANEL_VIDEO.s] as const;
 
 export const splitProgress = (f: number) => ramp(f, SPLIT_IN, 15, inOut) * (1 - ramp(f, SPLIT_OUT, 13, inOut));
 
@@ -37,9 +40,9 @@ export const VideoLayer = () => {
 
   const p = splitProgress(f);
   const mix = (a: number, b: number) => a + (b - a) * p;
-  const S = mix(s, 0.95);
-  const X = mix(x, -6);
-  const Y = mix(y, 172 - HAIR_Y * 0.95);
+  const S = mix(s, PANEL_VIDEO.s);
+  const X = mix(x, PANEL_VIDEO.x);
+  const Y = mix(y, PANEL_VIDEO.y);
   const box = {left: mix(0, PANEL.x), top: mix(0, PANEL.y), width: mix(1080, PANEL.w), height: mix(1920, PANEL.h)};
 
   return (

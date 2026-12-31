@@ -16,10 +16,9 @@ npm run export                               # out/2027-life-strategy-reels.mp4
 Ашық репозиторийде автордың бейнесі, дауысы және скриншоты сақталмайды (`.gitignore`).
 `public/images/chatgpt-prompt.png` қолмен қойылады: ChatGPT скриншотының промпт бөлігі, пропорциясы 706:785.
 
-## Outfit Qazaq шрифті
+## Шрифт
 
-`Regular`, `Medium`, `SemiBold`, `Bold` файлдарын `public/fonts/outfit-qazaq/` ішіне салып, `npm run export` іске қосыңыз.
-Кодты өзгерту қажет емес. Файлдар болмаса, уақытша Montserrat (OFL) қолданылады және консольге ескерту шығады.
+Outfit Qazaq (SIL OFL 1.1) `public/fonts/outfit-qazaq/` ішінде, [Tim2190/KZ_Cyrillic_free_fonts](https://github.com/Tim2190/KZ_Cyrillic_free_fonts) жинағынан алынған. Файлдар жойылса, Montserrat қолданылады және консольге ескерту шығады.
 
 ## Қайда не өзгертіледі
 
