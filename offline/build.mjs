@@ -29,13 +29,18 @@ const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || "/tmp", "fonts-"));
 for (const n of ["NotoSerif-400", "NotoSerif-700", "NotoSans-400", "NotoSans-700"]) { const src = r(`assets/fonts/${n}.ttf`), out = path.join(tmp, n + ".ttf"); let f = src; try { execFileSync(process.env.PYFTSUBSET || "pyftsubset", [src, "--unicodes=U+20-24F,U+2B0-2FF,U+300-36F,U+400-52F,U+2000-206F,U+20A0-20BF,U+2116,U+2190-2193,U+2212", "--layout-features=*", `--output-file=${out}`]); f = out; } catch { console.warn("pyftsubset табылмады, толық қаріп салынады"); } add(`/fonts/${n}.ttf`, fs.readFileSync(f)); }
 fs.rmSync(tmp, { recursive: true });
 add("/lib/pdfmake.js", gzipSync(fs.readFileSync(r("node_modules/pdfmake/build/pdfmake.min.js")), { level: 9 })); add("/lib/sql.wasm", fs.readFileSync(r("node_modules/sql.js/dist/sql-wasm-browser.wasm")));
-const salt = randomBytes(16), iv = randomBytes(12); const k = scrypt(utf8ToBytes(PW.normalize("NFC")), salt, { N: 2 ** 15, r: 8, p: 1, dkLen: 32 });
+// Пароль өзгермесе, бұрынғы тұз қалады: әйтпесе браузерде сақталған балдар мен көшірмелер жаңа нұсқада ашылмас еді
+const derive = (salt) => scrypt(utf8ToBytes(PW.normalize("NFC")), salt, { N: 2 ** 15, r: 8, p: 1, dkLen: 32 });
+let salt = randomBytes(16), k = null; const iv = randomBytes(12);
+try { const old = JSON.parse(fs.readFileSync(r("dist/zhady-sandygy.html"), "utf8").match(/data-a="vault">(.*?)<\/script>/)[1]); const hex = (h) => new Uint8Array(Buffer.from(h, "hex")); const ok = derive(hex(old.salt)); gcm(ok, hex(old.box.slice(0, 24))).decrypt(hex(old.box.slice(24))); salt = hex(old.salt); k = ok; } catch { console.warn("Жаңа шифр кілті жасалды"); }
+k ??= derive(salt);
 add("vault", JSON.stringify({ salt: bytesToHex(salt), box: bytesToHex(iv) + bytesToHex(gcm(k, iv).encrypt(utf8ToBytes(JSON.stringify(diag)))) }));
 add("app", gzipSync(js.outputFiles[0].contents, { level: 9 }));
 
 const extra = `#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:2rem;text-align:center;background:#07131f;color:#d6b57a;font:1.15rem/1.6 Georgia,serif;transition:opacity .6s}#splash[data-off]{opacity:0;pointer-events:none}#splash svg{width:84px;animation:sp 1.8s ease-in-out infinite alternate}@keyframes sp{from{opacity:.35}to{opacity:1}}#toast{position:fixed;left:50%;bottom:24px;z-index:80;max-width:min(92vw,560px);transform:translate(-50%,20px);padding:.8rem 1.3rem;border:1px solid #d6b57a;border-radius:10px;background:#101c30;color:#f5efe3;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}#toast[data-on="1"]{opacity:1;transform:translate(-50%,0)}#toast[data-bad="1"]{border-color:#f0a28e;background:#40201c}`;
 const html = `<!DOCTYPE html>
 <html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07131f"><title>Жады сандығы · интерактивті әдеби мұражай</title><meta name="description" content="Төрт жәдігер. Төрт тағдыр. Бір әулеттің тарихы">
+<meta property="og:title" content="Жады сандығы"><meta property="og:description" content="Төрт жәдігер. Төрт тағдыр. Бір әулеттің тарихы. Интерактивті әдеби мұражай"><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -10 64 64' fill='none' stroke='%23b38c48' stroke-width='3'%3E%3Cpath d='M4 18C4 9 8 4 14 4h36c6 0 10 5 10 14v20H4zM4 18h22m12 0h22M32 12l6 6v6l-6 6-6-6v-6z'/%3E%3C/svg%3E">
 <style>html{background:#07131f}${extra}</style></head><body>
 <div id="splash"><div><svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 18C4 9 8 4 14 4h36c6 0 10 5 10 14v20H4zM4 18h22m12 0h22M14 4c4 3 5 8 5 14v20M50 4c-4 3-5 8-5 14v20M4 38v4h7M60 38v4h-7M32 12l6 6v6l-6 6-6-6v-6zM32 18v5"/></svg><p>Мұражай ашылып жатыр…</p><noscript>Мұражай жұмыс істеуі үшін браузерде JavaScript қосулы болуы керек.</noscript></div></div>
@@ -45,4 +50,6 @@ ${A.join("\n")}
 <script>${fs.readFileSync(o("boot.js"), "utf8")}</script>
 </body></html>`;
 fs.mkdirSync(r("dist"), { recursive: true }); fs.writeFileSync(r("dist/zhady-sandygy.html"), html);
+// GitHub Pages: Settings → Pages → осы тармақ, /docs
+fs.writeFileSync(r("docs/index.html"), html); fs.writeFileSync(r("docs/.nojekyll"), "");
 console.log("dist/zhady-sandygy.html", (html.length / 1048576).toFixed(1), "MiB", createHash("sha256").update(html).digest("hex").slice(0, 12), "js", (js.outputFiles[0].contents.length / 1048576).toFixed(1));
