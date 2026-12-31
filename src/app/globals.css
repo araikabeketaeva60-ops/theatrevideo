@@ -34,6 +34,8 @@
 @keyframes curtain { from { opacity: 1; } to { opacity: 0; } }
 .beam { animation: beam 7s ease-in-out infinite alternate; }
 @keyframes beam { from { opacity: .55; } to { opacity: .9; } }
+.flow { opacity: 0; animation: flow 3.4s ease-in-out infinite both; }
+@keyframes flow { 0% { stroke-dashoffset: 7; opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 85%, 100% { stroke-dashoffset: -93; opacity: 0; } }
 .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 [data-lite="1"] *, [data-lite="1"] ::before, [data-lite="1"] ::after { animation: none !important; transition: none !important; }

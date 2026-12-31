@@ -22,6 +22,8 @@ export function artifacts(): Artifact[] {
 }
 export const artifact = (slug: string) => artifacts().find((a) => a.slug === slug);
 export const sources = () => override<Source[]>("sources") ?? (sourcesJson as Source[]);
+/** Мұғалім тізімді өзі енгізбеген болса, бастапқы ұсынылған тізім көрсетіледі. */
+export const sourcesProposed = () => !override<Source[]>("sources");
 export const diagnostics = () => override<Diagnostics>("diagnostics") ?? (diagJson as Diagnostics);
 
 export type Station = { id: StationId; slug: string; title: string; image: string; task: string; cards?: { id: string; text: string }[] };

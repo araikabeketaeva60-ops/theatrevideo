@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash, randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { all, one, run } from "./db";
 import { feedbackFor, stations } from "./content";
@@ -100,5 +100,4 @@ export async function me(): Promise<Me> {
   return { mode: w?.participant_id ? "participant" : "guest", code: w?.code ?? null, readOnly: isReadOnly(w), entries, feedback, reviews: w ? reviewsOf(w.id) : [] };
 }
 
-const ALPHA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
-export const newKey = () => Array.from({ length: 6 }, () => ALPHA[randomInt(ALPHA.length)]).join("");
+export { newKey } from "./key";

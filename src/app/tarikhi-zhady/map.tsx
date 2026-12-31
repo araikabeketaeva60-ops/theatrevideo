@@ -35,6 +35,7 @@ export function FateMap({ items }: { items: Artifact[] }) {
                     <span className="font-display text-3xl font-medium md:text-4xl">{a.name}</span><Motif className="mx-auto mt-2 w-9 text-gold" />
                     <svg viewBox="0 0 440 60" className="mx-auto mt-1 hidden w-full max-w-[440px] text-gold md:block" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
                       <motion.path d="M20 18c70-8 120 28 200 28s130-36 196-28" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.5, delay: 0.2 + i * 0.15 }} />
+                      <path className="flow" d="M20 18c70-8 120 28 200 28s130-36 196-28" pathLength={100} stroke="#fff1c9" strokeWidth="3.4" strokeLinecap="round" strokeDasharray="7 93" style={{ animationDelay: `${1.8 + i * 0.5}s` }} />
                       <circle cx="20" cy="18" r="5" fill="currentColor" className="drop-shadow-[0_0_8px_#ffe0a0]" /><motion.path d="M406 9l14 9-15 8" fill="currentColor" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 1.5 + i * 0.15 }} />
                     </svg>
                     <span className="mx-auto mt-2 block h-8 w-px bg-gold md:hidden" />

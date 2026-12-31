@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link"; import { useState } from "react"; import { Label, PdfLinks } from "@/components/ui"; import { call } from "@/components/workspace"; import type { Group } from "@/lib/types"; import type { Data, PanelCtx } from "./panel";
+import Link from "next/link"; import { useState } from "react"; import { Label, PdfLinks } from "@/components/ui"; import { call } from "@/components/workspace"; import { TeacherFiles } from "@/components/offline"; import type { Group } from "@/lib/types"; import type { Data, PanelCtx } from "./panel";
 export const STATUS = { draft: "Дайындық", active: "Жүріп жатыр", finished: "Аяқталған" };
 export const GRP: Record<Group, string> = { control: "Бақылау", experiment: "Эксперимент" };
 const NEXT = { draft: "Мұражай қатысушыларға жабық. Бастапқы диагностиканы қағазда өткізіп, содан кейін сессияны бастаңыз.", active: "Эксперименттік топ мұражайға кодпен кіре алады, бақылау тобы статикалық пакетпен жұмыс істейді.", finished: "Мұражай қатысушыларға тек оқу режимінде. Қорытынды диагностиканы қағазда өткізіп, балдарды енгізіңіз." };
@@ -31,11 +31,11 @@ export function Members({ c, d }: { c: PanelCtx; d: Data }) {
       {draft ? <form className="mt-6 flex flex-wrap items-end gap-4" onSubmit={(e) => { e.preventDefault(); send({ action: "add", n, grp: g }); }}><label className="w-28"><Label>Саны</Label><input type="number" min={1} max={30} className="field" value={n} onChange={(e) => setN(+e.target.value)} /></label><label className="w-52"><Label>Топ</Label><select className="field bg-navy" value={g} onChange={(e) => setG(e.target.value as Group)}><option value="control">Бақылау</option><option value="experiment">Эксперимент</option></select></label><button className="btn btn-line">Қатысушы қосу</button></form> : <p className="mt-5 text-ivory/75">Сессия басталғандықтан топ құрамы бекітілді.</p>}
     </div>);
 }
-export function Exports({ d }: { d: Data }) {
+export function Exports({ d, c }: { d: Data; c: PanelCtx }) {
   const Row = ({ t, s, children }: { t: string; s: string; children: React.ReactNode }) => <li className="flex flex-wrap items-center gap-4 border-b border-gold/30 py-6"><div className="min-w-64 flex-1"><h3 className="text-xl">{t}</h3><p className="mt-1 max-w-[58ch] text-ivory/80">{s}</p></div><div className="flex flex-wrap gap-3">{children}</div></li>;
   return <div><h2 className="text-3xl">Экспорт</h2><ul className="mt-3">
     <Row t="Тәжірибе нәтижелері" s="Әр қатысушының бес дағдысы, жалпы балы және өсімі. Excel-де ашылады. Жоқ балл «Дерек жоқ» деп жазылады."><a className="btn btn-gold" href={`/api/teacher/export/${d.session.id}`}>CSV жүктеу</a></Row>
     <Row t="Хаттама" s="Топтық көрсеткіштер мен жеке хаттамалар бір құжатта."><PdfLinks path={`protocols/${d.session.id}`} /></Row>
     <Row t="Статикалық оқу пакеті" s="Бақылау тобына арналған баспа материал: төрт паспорт, бес кезеңдік модель, салыстыру кестелері және бес тапсырма. Мазмұны мұражаймен бірдей."><PdfLinks path="package" /></Row>
-    <Row t="Кіру карточкалары" s="Эксперименттік топқа арналған код пен кілт."><PdfLinks path={`cards/${d.session.id}`} /></Row></ul></div>;
+    <Row t="Кіру карточкалары" s="Эксперименттік топқа арналған код пен кілт."><PdfLinks path={`cards/${d.session.id}`} /></Row></ul><TeacherFiles reload={c.reload} /></div>;
 }

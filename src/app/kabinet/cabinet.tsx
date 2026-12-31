@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link"; import { useState } from "react"; import { motion } from "framer-motion"; import { Check, LogOut, Trash2 } from "lucide-react";
-import { Label, PdfLinks, Pic, ReconTag, Rule } from "@/components/ui"; import { call, SaveState, useAnswer, useWorkspace } from "@/components/workspace"; import { pairRef, PAIRS } from "@/lib/shared"; import type { Station } from "@/lib/content";
+import { Label, PdfLinks, Pic, ReconTag, Rule } from "@/components/ui"; import { call, SaveState, useAnswer, useWorkspace } from "@/components/workspace"; import { pairRef, PAIRS } from "@/lib/shared"; import { WorkFile } from "@/components/offline"; import type { Station } from "@/lib/content";
 type A = { slug: string; name: string; image: string };
 export function Cabinet({ items, stations }: { items: A[]; stations: Station[] }) {
   const { me, ready, prog, refresh } = useWorkspace(); const nm = (s: string) => items.find((i) => i.slug === s)!.name;
@@ -30,6 +30,7 @@ export function Cabinet({ items, stations }: { items: A[]; stations: Station[] }
         <section><h2 className="text-3xl">Сақталған жауаптар</h2>{answers.length ? <ul className="mt-4">{answers.map((x) => { const rv = me.reviews.find((r) => r.ref === `${x.k}:${x.r}`); return <li key={x.k + x.r} className="border-b border-gold/30 py-3"><Link href={x.href} className="font-serif text-lg hover:text-gold">{x.t}</Link><p className="line-clamp-2 text-ivory/80">{x.d!.conclusion ?? x.d!.text ?? x.d!.common ?? `${x.d!.correct}/${x.d!.total} дұрыс`}</p>{rv && <p className="mt-1 text-gold">Мұғалім пікірі: {rv.score !== null && `${rv.score}/2. `}{rv.comment}</p>}</li>; })}</ul> : <p className="mt-4 text-ivory/75">Әзірге жауап жоқ. Зертхана мен диалогтағы жауаптарың осында жиналады.</p>}</section>
       </div>
       <Notebook />
+      <WorkFile />
       {prog.done > prog.visited.length + prog.stations.length || me.entries.some((e) => ["stage", "dialog", "note"].includes(e.kind)) ? <section className="wrap mt-16"><div className="paper flex flex-wrap items-center gap-4 p-6 md:p-8"><div className="mr-auto"><h2 className="text-2xl md:text-3xl">Ғылыми қорытынды</h2><p className="mt-1">Барлық сақталған жауаптарың бір құжатқа жинақталады.</p></div><PdfLinks path="conclusion" dark={false} /></div></section> : null}
     </div>);
 }
