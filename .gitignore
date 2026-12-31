@@ -1,0 +1,7 @@
+node_modules/
+out/
+# Автордың беті, дауысы және скриншоты: ашық репозиторийге салынбайды
+public/video/
+public/audio/voice.wav
+public/images/
+*.mp4

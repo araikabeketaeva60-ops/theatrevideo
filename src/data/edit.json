@@ -1,0 +1,18 @@
+{
+  "fps": 30,
+  "source": "video/author.mp4",
+  "segments": [
+    {"id": "hook",     "in": 1.28,  "out": 4.60},
+    {"id": "task",     "in": 5.20,  "out": 7.80},
+    {"id": "role",     "in": 8.30,  "out": 10.05},
+    {"id": "ten",      "in": 10.48, "out": 14.14},
+    {"id": "order",    "in": 14.64, "out": 16.66},
+    {"id": "goals",    "in": 17.30, "out": 22.18},
+    {"id": "daily",    "in": 22.50, "out": 24.84},
+    {"id": "calm",     "in": 25.55, "out": 28.16},
+    {"id": "step",     "in": 28.62, "out": 29.86},
+    {"id": "today",    "in": 30.16, "out": 31.20},
+    {"id": "save",     "in": 32.58, "out": 36.94},
+    {"id": "follow",   "in": 37.80, "out": 43.95}
+  ]
+}
