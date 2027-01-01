@@ -5,3 +5,6 @@ public/video/
 public/audio/voice.wav
 public/images/
 *.mp4
+
+# Автордың сұрауымен жүктеуге қойылған дайын видео
+!download/2027-reels.mp4
