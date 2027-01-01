@@ -1,0 +1,14 @@
+{"fps":30,"endCard":3.6,
+"cuts":[
+ {"id":"hook1","in":1.45,"out":3.40,"frame":"A"},
+ {"id":"hook2","in":3.85,"out":6.60,"frame":"B"},
+ {"id":"turn","in":6.80,"out":9.45,"frame":"A"},
+ {"id":"day","in":10.60,"out":13.35,"frame":"B"},
+ {"id":"ai","in":14.45,"out":19.85,"frame":"A"},
+ {"id":"decide","in":20.40,"out":22.85,"frame":"A"},
+ {"id":"meaning","in":23.80,"out":27.40,"frame":"B"},
+ {"id":"time","in":27.75,"out":30.10,"frame":"A","hold":0.6},
+ {"id":"share","in":30.70,"out":33.50,"frame":"A"},
+ {"id":"ask","in":34.40,"out":37.05,"frame":"B"},
+ {"id":"cta1","in":37.77,"out":38.75,"frame":"A"},
+ {"id":"cta2","in":39.50,"out":42.30,"frame":"B"}]}
