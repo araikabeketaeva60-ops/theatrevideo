@@ -1,0 +1,165 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css>
+<style>
+:root{--n:#101C30;--g:#D6B57A;--b:#F5F1E8}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--n);color:#fff}
+#stage>*{position:absolute}
+#vid{left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#br{z-index:5;left:0;top:0;width:1080px;height:1920px}
+#shade{inset:0;background:linear-gradient(180deg,rgba(16,28,48,.86) 0,rgba(16,28,48,.62) 24%,rgba(16,28,48,.18) 39%,rgba(16,28,48,0) 47%)}
+#low{z-index:6;inset:0;background:linear-gradient(0deg,rgba(16,28,48,.82) 0,rgba(16,28,48,.55) 20%,rgba(16,28,48,0) 36%),radial-gradient(120% 75% at 50% 52%,transparent 60%,rgba(16,28,48,.35) 100%)}
+.gl{background:linear-gradient(150deg,rgba(40,60,95,.66),rgba(16,28,48,.74));backdrop-filter:blur(26px) saturate(1.1);border:1.5px solid rgba(255,255,255,.2);box-shadow:0 30px 70px rgba(5,10,22,.5),0 6px 18px rgba(5,10,22,.35),inset 0 1.5px 0 rgba(255,255,255,.28);border-radius:38px}
+.gold{color:var(--g)}
+#sub{z-index:7;left:110px;width:860px;top:1385px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:54px;line-height:1.26;text-shadow:0 3px 18px rgba(5,10,22,.85),0 1px 4px rgba(5,10,22,.7)}
+#sub div{text-wrap:balance}
+#chip{left:78px;top:600px;width:136px;height:136px;border-radius:38px;display:grid;place-items:center}
+#hl{left:60px;width:960px;top:236px;text-align:center;font-weight:800;font-size:142px;line-height:1.04;letter-spacing:-3px;text-shadow:0 14px 50px rgba(5,10,22,.6)}
+#hl span{display:block}
+#nums{left:90px;top:290px;width:900px;height:300px}
+.num{position:absolute;top:0;width:280px;height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:128px;letter-spacing:-4px;color:var(--g)}
+.num i{display:block;width:70px;height:5px;border-radius:3px;background:#fff;opacity:.85;margin-top:12px}
+#pill{left:70px;top:226px;height:88px;padding:0 38px;border-radius:44px;display:flex;align-items:center;font-weight:800;font-size:44px;letter-spacing:1px;white-space:pre}
+#win{left:70px;top:338px;width:940px;height:370px;padding:34px 40px}
+.bar{display:flex;align-items:center;gap:18px;font-weight:700;font-size:34px;height:48px}
+.inp{position:absolute;left:30px;right:30px;bottom:30px;border-radius:32px;background:rgba(245,241,232,.97);color:var(--n);font-weight:600;box-shadow:inset 0 0 0 2.5px var(--g)}
+.inp .t{white-space:pre-line;position:absolute;left:34px;right:130px;top:0;bottom:0;display:flex;align-items:center;line-height:1.28}
+.car{display:inline-block;width:5px;height:1.05em;background:#b08c4c;vertical-align:-.18em;margin-left:5px;border-radius:2px}
+.send{position:absolute;right:24px;width:88px;height:88px;border-radius:50%;background:var(--n);display:grid;place-items:center}
+.ck{position:absolute;border-radius:50%;background:var(--g);display:grid;place-items:center;box-shadow:0 10px 30px rgba(5,10,22,.5)}
+#cur{width:64px;height:64px;filter:drop-shadow(0 6px 10px rgba(5,10,22,.6))}
+.cd{top:350px;width:300px;height:330px;padding:34px 28px;border-color:rgba(214,181,122,.85)!important;transform-origin:50% 50%}
+.cd svg{display:block;margin-bottom:28px}.cd b{display:block;font-size:30px;font-weight:700;color:var(--g);letter-spacing:.5px;margin-bottom:10px}.cd span{font-size:35px;font-weight:700;line-height:1.2;display:block;letter-spacing:-.5px}
+#ans{left:70px;top:338px;width:940px;height:400px}
+#ans .tag{position:absolute;left:40px;top:30px;font-weight:700;font-size:32px;color:var(--b);display:flex;gap:16px;align-items:center}
+#ans .tx{position:absolute;left:40px;right:40px;top:96px;font-weight:600;font-size:42px;line-height:1.36}
+.mk{position:absolute;background:var(--g);border-radius:10px;height:54px;left:-8px;top:2px;opacity:.95}
+.ba{left:70px;width:940px;padding:30px 40px;height:200px}
+.ba b{font-size:31px;display:block;margin-bottom:10px;font-weight:700}.ba span{font-size:40px;line-height:1.28;font-weight:700;display:block}
+#list{left:110px;top:250px;width:860px;height:480px}
+.row{position:absolute;left:44px;right:44px;height:130px;display:flex;align-items:center;font-weight:800;font-size:58px;border-bottom:1.5px solid rgba(255,255,255,.16)}
+.row em{font-style:normal;color:var(--g);width:100px}
+.row .ck{right:4px;width:72px;height:72px}
+#cta{left:70px;width:940px;top:232px;text-align:center;font-weight:700;font-size:50px;line-height:1.28;text-shadow:0 6px 26px rgba(5,10,22,.8)}
+#cta b{display:block;font-size:84px;line-height:1.1;font-weight:800;letter-spacing:-1.5px;margin-top:20px}
+#sig{z-index:8;left:0;width:1080px;top:1440px;text-align:center;font-weight:700;font-size:40px;letter-spacing:9px}
+#sig i{display:block;height:3px;background:var(--g);margin:0 auto 26px;border-radius:2px}
+#bm{z-index:8;left:465px;width:150px;height:150px;border-radius:44px;display:grid;place-items:center}
+</style>
+<div id=stage>
+<img id=vid><img id=br><div id=shade></div><div id=low></div>
+<div id=chip class=gl><svg width=82 height=82 viewBox="0 0 24 24"><path id=lg fill=#fff /></svg></div>
+<div id=hl><span>САПАЛЫ</span><span class=gold>ЖАУАП</span></div>
+<div id=nums></div>
+<div id=cardsw style="inset:0"></div>
+<div id=win class=gl></div><div id=ans class=gl></div>
+<div id=ba1 class="ba gl" style="top:338px"><b style="color:#cfd6e2">Бастапқы жауап</b><span style="color:#dfe4ec;font-weight:600">Пайдалы контент түсіріңіз.</span></div>
+<div id=ba2 class="ba gl" style="top:520px;height:232px;border-color:#D6B57A"><b class=gold>Жақсартылған жауап</b><span>«10 минутта сабақ жоспары»:<br>3 промптты экраннан көрсетіңіз.</span><div class=ck id=ck3 style="right:28px;top:24px;width:70px;height:70px"></div></div>
+<div id=pill class=gl></div>
+<div id=list class=gl></div>
+<div id=cta>ЖИ-ді тиімді қолдануды<br>үйренгіңіз келсе,<b class=gold>парақшаға<br>жазылып кетіңіз</b></div>
+<div id=bm class=gl><svg width=84 height=84 viewBox="0 0 24 24"><defs><clipPath id=cp><rect id=cpr x=0 y=24 width=24 height=24 /></clipPath></defs><path d="M6 3h12v18l-6-4.6L6 21z" fill=#D6B57A clip-path=url(#cp) /><path d="M6 3h12v18l-6-4.6L6 21z" fill=none stroke=#D6B57A stroke-width=1.7 stroke-linejoin=round /></svg></div>
+<div id=sig><i></i>ARAI MANASQYZY</div>
+<div id=sub><div></div></div>
+<svg id=cur viewBox="0 0 24 24"><path d="M4 2l15 12h-7.2L8.4 21z" fill=#fff stroke=#101C30 stroke-width=1.3 stroke-linejoin=round /></svg>
+</div>
+<script type=module>
+const $=i=>document.getElementById(i);
+const TL=await(await fetch('timeline.json')).json(),F=TL.fps,C=Object.fromEntries(TL.clips.map(c=>[c.name,c]));
+const lp=(await import('./node_modules/simple-icons/index.mjs')).siOpenai.path;$('lg').setAttribute('d',lp);
+await Promise.all([500,600,700,800].map(w=>document.fonts.load(`${w} 40px M`,'Aaқәұің Мм')));
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,d)=>cl((t-a)/d);const out=x=>1-Math.pow(1-x,3);const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.15;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};const mix=(a,b,p)=>a+(b-a)*p;
+// output time of source second s inside clip
+const at=(c,s)=>(C[c].out+s*F-C[c].src)/F, st=c=>C[c].out/F, en=c=>(C[c].out+C[c].n)/F;
+const ease=(t,a,b,di=.4,dout=.28)=>({i:out(P(t,a,di)),k:back(P(t,a,di)),o:io(P(t,b-dout,dout)),on:t>=a&&t<b});
+function put(e,a,{dy=34,s=.94,ry=0}={}){e.style.display=a.on?'':'none';if(!a.on)return;
+ e.style.opacity=a.i*(1-a.o);e.style.transform=`perspective(1400px) translateY(${(1-a.k)*dy-a.o*18}px) scale(${mix(s,1,a.k)*mix(1,.97,a.o)}) rotateY(${ry}deg)`}
+const ck=(p,w=40)=>`<svg width=${w} height=${w} viewBox="0 0 24 24"><path d="M4 12.5l5.2 5.2L20 7" fill=none stroke=#101C30 stroke-width=3.4 stroke-linecap=round stroke-linejoin=round stroke-dasharray=24 stroke-dashoffset=${24*(1-p)} /></svg>`;
+const type=(s,p)=>s.slice(0,Math.round(s.length*cl(p)));
+const caret=t=>`<span class=car style="opacity:${Math.floor(t*2.5)%2?0.15:1}"></span>`;
+const LOGO=`<svg width=44 height=44 viewBox="0 0 24 24"><path fill=#fff d="${lp}"/></svg>`;
+const SEND=`<svg width=46 height=46 viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5" fill=none stroke=#D6B57A stroke-width=2.8 stroke-linecap=round stroke-linejoin=round /></svg>`;
+// ---- key moments (also exported for sound design)
+const E={logo:at('c1',1.66),h1:at('c1',2.36),n1:at('c2',5.62),n2:at('c2',5.90),n3:at('c2',6.18),
+ p1:st('c3')+.05,w1:at('c3',20.86),ty0:at('c3',21.05),ty1:at('c4',24.02),click:at('c4',24.28),ok1:at('c4',24.38),
+ p2:st('c5'),a1:at('c6b',28.58),a2:at('c6b',29.72),a3:at('c6b',30.82),mg:at('c6b',31.84),t2a:at('c6b',32.0),t2b:at('c6b',32.78),
+ p3:st('c7'),an:at('c8',35.42),hi:at('c8',36.2),q0:at('c9',37.5),q1:at('c9',39.0),mo:at('c10',39.62),ba:at('c10',40.72),ok3:at('c10',41.4),
+ ls:st('c11')+.02,r1:at('c11',42.85),r2:at('c11',43.25),r3:at('c11',43.7),bm:at('c12',45.5),cta:st('c13')+.04,end:st('end')};
+E.b1=[st('c4')+.5,st('c4')+1.6];E.b2=[st('b2'),en('b2')];E.b3=[st('c8')+.0,st('c8')+1.1];window.E=E;
+const SUB=[[at('c1',1.6),en('c1'),'ChatGPT-ден *сапалы жауап* алғыңыз келсе,'],[st('c2'),en('c2'),'қазір мен айтатын *үш әрекетті* жасаңыз.'],
+[at('c3',18.3),at('c3',20.8),'Біріншіден, *мақсатты* нақтылаңыз.'],[at('c3',20.9),at('c4',24.5),'Мысалы, маған *апталық* *контент жоспары* керек.'],
+[st('c5'),en('c6'),'Екіншіден, *контекст* беріңіз.'],[st('c6b'),at('c6b',31.95),'*Кімге* арналған, *қай тілде*, *қандай форматта?*'],
+[st('c7'),at('c8',35.28),'Үшіншіден, берілген *жауапты*'],[at('c8',35.28),en('c8'),'*тексеріп, жақсартыңыз.*'],
+[st('c9'),en('c9'),'Яғни, қай тұсы *жалпылама?*'],[st('c10'),at('c10',41.9),'*Нақты мысалдармен* жазып бер.'],
+[st('c11'),en('c11'),'Осы *үш қадамды* жоғалтып алмас үшін'],[st('c12'),en('c12'),'видеоны *сақтап алыңыз.*']];
+$('nums').innerHTML=['01','02','03'].map((n,i)=>`<div class="num gl" style="left:${i*310}px">${n}<i></i></div>`).join('');
+const IC=['<circle cx=12 cy=8 r=4 /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>','<circle cx=12 cy=12 r=9 /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','<rect x=4 y=4 width=16 height=16 rx=3 /><path d="M8 9h8M8 13h8M8 17h4"/>'];
+$('cardsw').innerHTML=[['АУДИТОРИЯ','жаңа<br>бастағандар'],['ТІЛ','қазақша'],['ФОРМАТ','7 контент<br>идеясы']].map(([a,b],i)=>`<div class="cd gl" style="position:absolute;left:${70+i*320}px"><svg width=72 height=72 viewBox="0 0 24 24" fill=none stroke=#D6B57A stroke-width=1.7 stroke-linecap=round>${IC[i]}</svg><b>${a}</b><span>${b}</span></div>`).join('');
+$('list').innerHTML=['Мақсат','Контекст','Жақсарту'].map((n,i)=>`<div class=row style="top:${36+i*137}px;${i==2?'border:0':''}"><em>${i+1}</em>${n}<div class=ck></div></div>`).join('');
+const key=new Map();async function img(e,src){if(key.get(e)===src)return;key.set(e,src);e.src=src;await e.decode()}
+window.total=TL.total;
+window.render=async f=>{const t=f/F;let c=TL.clips.find(c=>f>=c.out&&f<c.out+c.n);
+ // video
+ const u=c.name=='b2'?TL.clips[TL.clips.indexOf(c)-1]:c;const k=f-c.out;
+ let pr=k/c.n;if(c.name=='c1')pr=io(cl(k/F/1.5));
+ if(c.name!='b2'){await img($('vid'),`fr/${String(c.src+k+1).padStart(5,'0')}.jpg`);
+ const s=mix(c.s0,c.s1,pr),x=cl(c.fx-548*s,1080-1080*s,0),y=cl(c.fy-1020*s,1920-1920*s,0);
+ const bl=c.name=='end'?io(P(t,E.end,.45)):0;
+ $('vid').style.transform=`translate(${x}px,${y}px) scale(${s})`;$('vid').style.filter=bl?`blur(${bl*26}px) brightness(${1-.5*bl})`:''}
+ // b-roll with short cross dissolve
+ let b=null;for(const [m,w] of [['K',E.b1],['P',E.b2],['G',E.b3]])if(t>=w[0]-1e-6&&t<w[1]-1e-6)b=[m,w];
+ $('br').style.display=b?'':'none';
+ if(b){const [m,w]=b;const i=Math.round((t-w[0])*F);await img($('br'),`broll/${m}${String(i).padStart(3,'0')}.jpg`);
+  $('br').style.opacity=m=='P'?(t<w[1]-.13?1:1):Math.min(1,P(t,w[0]-.034,.13),1-P(t,w[1]-.13,.13)+.0);}
+ const full=b?+$('br').style.opacity:0;
+ const gfx=1-full;
+ // top shade
+ const sh=c.name=='c1'?.8*out(P(t,E.h1-.3,.5)):1;$('shade').style.opacity=sh;
+ // hook
+ put($('chip'),ease(t,E.logo,E.n1-.45,.5),{s:.6,dy:20});
+ const he=ease(t,E.h1,E.n1-.3);$('hl').style.display=he.on?'':'none';
+ [...$('hl').children].forEach((e,i)=>{const p=out(P(t,E.h1+i*.16,.5));e.style.opacity=p*(1-he.o);e.style.transform=`translateY(${(1-p)*50-he.o*24}px) scale(${mix(.94,1,p)})`});
+ [...$('nums').children].forEach((e,i)=>put(e,ease(t,[E.n1,E.n2,E.n3][i],st('c3')-.0,.4,.2),{s:.8,dy:50}));
+ // step pill
+ const ps=[[E.p1,en('c4'),'01','МАҚСАТ'],[E.p2,en('c6b'),'02','КОНТЕКСТ'],[E.p3,en('c10'),'03','ЖАҚСАРТУ']].find(p=>t>=p[0]&&t<p[1]);
+ $('pill').style.display=ps?'':'none';
+ if(ps){const p=ps[2]=='01'?out(P(t,ps[0],.45)):1,q=out(P(t,ps[0],.42)),z=ps[2]=='03'?io(P(t,ps[1]-.25,.25)):0;
+  $('pill').innerHTML=`<span class=gold style="display:inline-block;transform:translateY(${(1-q)*26}px);opacity:${q}">${ps[2]}</span><span style="opacity:.5">  /  </span><span style="display:inline-block;transform:translateX(${(1-q)*24}px);opacity:${q}">${ps[3]}</span>`;
+  $('pill').style.opacity=p*(1-z);$('pill').style.transform=`translateY(${(1-p)*-30}px)`}
+ // prompt window step 1 / step 2
+ const w=$('win');let wa=null,txt='',fs=52,caron=false,pressed=0,cki=0;
+ if(t>=E.w1&&t<en('c4')){wa=ease(t,E.w1,en('c4'),.45,.2);const p=(t-E.ty0)/(E.ty1-E.ty0);txt=type('Апталық контент\nжоспары керек',p);caron=t<E.click;pressed=P(t,E.click,.08)*(1-P(t,E.click+.1,.12));cki=P(t,E.ok1,.35)}
+ if(t>=E.mg+.2&&t<en('c6b')){wa=ease(t,E.mg+.2,en('c6b')+1,.35);fs=37;txt=type('Қазақ тілінде жаңа бастағандарға\n7 контент идеясын ұсын.\nӘрқайсысына хук пен CTA жаз.',(t-E.t2a)/(E.t2b-E.t2a));caron=true}
+ w.style.display='none';
+ if(wa){put(w,wa);const two=fs==37;const ih=two?186:190;
+  w.innerHTML=`<div class=bar>${LOGO}<span>ChatGPT</span><span style="margin-left:auto;font-size:30px;font-weight:600;color:#cfd6e2">${cki>0?'Жіберілді':'Жаңа сұраныс'}</span></div><div class=inp style="height:${ih+50}px"><div class=t style="font-size:${fs}px"><span>${txt}${caron?caret(t):''}</span></div><div class=send style="bottom:24px;transform:scale(${1-.14*pressed})">${cki>0?'':SEND}</div>${cki>0?`<div class=ck style="right:24px;bottom:24px;width:88px;height:88px;transform:scale(${mix(.5,1,back(cki))})">${ck(out(P(t,E.ok1+.08,.3)),50)}</div>`:''}</div>`}
+ // cursor
+ const cu=$('cur');const ca=t>=E.click-.55&&t<E.click+.4;cu.style.display=ca?'':'none';
+ if(ca){const p=io(P(t,E.click-.55,.5));cu.style.left=mix(640,918,p)+'px';cu.style.top=mix(800,622,p)+'px';cu.style.opacity=P(t,E.click-.55,.15)*(1-P(t,E.click+.2,.2));cu.style.transform=`scale(${1-.12*pressed})`}
+ // context cards
+ [...$('cardsw').children].forEach((e,i)=>{const a=[E.a1,E.a2,E.a3][i];const on=t>=a&&t<E.mg+.5;e.style.display=on?'':'none';if(!on)return;const p=back(P(t,a,.5)),q=io(P(t,E.mg,.42));
+  const fl=Math.sin(t*1.6+i)*1.6;e.style.opacity=out(P(t,a,.35))*(1-P(t,E.mg+.24,.18));
+  e.style.transform=`perspective(1300px) translate(${q*(1-i)*320}px,${(1-p)*60+q*10}px) rotateY(${mix(-26,(1-i)*5+fl,p)*(1-q)}deg) rotateX(${mix(10,2,p)*(1-q)}deg) scale(${mix(.86,1,p)*mix(1,.9,q)})`});
+ // answer
+ const an=$('ans');const aa=ease(t,E.an,E.ba+.12,.42,.3);put(an,aa);
+ if(aa.on){const h=io(P(t,E.hi,.55)),m=io(P(t,E.mo,.75));const B='Пайдалы контент түсіріңіз.',A='«10 минутта сабақ жоспары»:<br>3 промптты экраннан көрсетіңіз.';
+  const q=type('Қай тұсы тым жалпылама?\nНақты мысалмен қайта жаз.',(t-E.q0)/(E.q1-E.q0));
+  an.innerHTML=`<div class=tag>${LOGO}<span>${m>.5?'Жаңартылған жауап':'ChatGPT жауабы'}</span></div><div class=tx><div style="position:absolute;opacity:${1-P(m,0,.55)};filter:blur(${m*12}px);transform:translateY(${-m*14}px);white-space:nowrap"><div class=mk style="width:${h*104}%;max-width:640px"></div><span style="position:relative;color:${h>.5?'#101C30':'#fff'}">${B}</span><br><span style="color:#cfd6e2">Ол аудиторияға қызықты болсын.</span></div><div style="position:absolute;opacity:${P(m,.45,.55)};filter:blur(${(1-m)*12}px);transform:translateY(${(1-m)*16}px)">${A}</div></div><div class=inp style="height:136px;bottom:26px"><div class=t style="font-size:36px"><span>${q||'<span style="color:#6d7687">Сұранысты нақтылаңыз…</span>'}${t>E.q0&&t<E.mo?caret(t):''}</span></div><div class=send style="bottom:24px">${SEND}</div></div>`}
+ put($('ba1'),ease(t,E.ba,en('c10'),.42,.22),{dy:-30});put($('ba2'),ease(t,E.ba+.25,en('c10'),.45,.22),{dy:50});
+ {const p=P(t,E.ok3,.35);$('ck3').style.transform=`scale(${back(p)})`;$('ck3').style.opacity=p?1:0;$('ck3').innerHTML=ck(out(P(t,E.ok3+.1,.3)),42)}
+ // recap
+ put($('list'),ease(t,E.ls,E.bm-.02,.45,.3),{dy:40});
+ [...$('list').children].forEach((e,i)=>{const q=out(P(t,E.ls+.1+i*.1,.4));e.style.opacity=q;const a=[E.r1,E.r2,E.r3][i],p=P(t,a,.35),c=e.querySelector('.ck');c.style.transform=`scale(${back(p)})`;c.style.opacity=p?1:0;c.innerHTML=ck(out(P(t,a+.08,.3)),42)});
+ // bookmark
+ const e2=t>=E.end;const ba=e2?ease(t,E.end+.12,99,.45):ease(t,E.bm,en('c12'),.45,.18);const bm=$('bm');
+ bm.style.top=e2?'1210px':'420px';bm.style.width=bm.style.height=e2?'150px':'190px';bm.style.left=e2?'465px':'445px';put(bm,ba,{s:.7});
+ const fp=io(P(t,e2?E.end+.4:E.bm+.28,.4));$('cpr').setAttribute('y',mix(24,0,fp));
+ // CTA
+ const ct=$('cta');const con=t>=E.cta;ct.style.display=con?'':'none';if(con){const p=out(P(t,E.cta,.4)),q=io(P(t,E.end,.5));ct.style.opacity=p;ct.style.transform=`translateY(${(1-p)*30+q*330}px) scale(${mix(.96,1,p)})`}
+ const sg=$('sig');const so=t>=E.end;sg.style.display=so?'':'none';if(so){const p=out(P(t,E.end+.15,.5));sg.style.opacity=p;sg.style.letterSpacing=mix(16,9,p)+'px';sg.firstElementChild.style.width=p*120+'px'}
+ $('low').style.opacity=b?.9:1;
+ // subtitles
+ const s=SUB.find(s=>t>=s[0]&&t<s[1]);const d=$('sub').firstElementChild;if(s){const p=out(P(t,s[0],.2)),q=P(t,s[1]-.1,.1);d.innerHTML=s[2].replace(/\*(.+?)\*/g,'<span class=gold style="white-space:nowrap">$1</span>');d.style.opacity=p*(1-q);d.style.transform=`scale(${mix(.95,1,p)})`}else d.innerHTML='';
+};
+window.ready=1;
+</script>

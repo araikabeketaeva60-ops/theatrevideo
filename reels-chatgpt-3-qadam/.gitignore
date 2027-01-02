@@ -1,0 +1,7 @@
+*.mp4
+*.wav
+node_modules/
+fr/
+broll/
+events.json
+timeline.json

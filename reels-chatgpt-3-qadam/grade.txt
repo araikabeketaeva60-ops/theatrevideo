@@ -1,0 +1,1 @@
+scale=1080:1920:flags=lanczos,hqdn3d=1.2:1:3:3,curves=all='0/0.012 0.25/0.262 0.5/0.52 0.75/0.755 0.92/0.9 1/0.965',colorbalance=rs=-0.015:bs=0.03:rm=0.02:bm=-0.02:rh=0.015:bh=-0.03,eq=gamma=1.09:gamma_r=1.015:gamma_b=0.985,hue=s=0.96,unsharp=5:5:0.55:5:5:0
