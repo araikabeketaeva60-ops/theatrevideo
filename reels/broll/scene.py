@@ -1,5 +1,5 @@
 """Cycles B-roll. usage: scene.py <shot: list|pen|write> <texdir> <out> <width> <samples> <frames|range a-b[:step]>"""
-import bpy, sys, math
+import bpy, sys, math, os
 from mathutils import Vector
 shot,tex,out,width,samples,rng=sys.argv[1:7]; width=int(width)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -146,5 +146,9 @@ def setup(f):
 fr=[]
 for r in rng.split(","):
     a,_,b=r.partition("-"); b,_,st=b.partition(":"); fr+=range(int(a),int(b or a)+1,int(st or 1))
-for f in fr:
-    setup(f); sc.render.filepath=f"{out}/w{f:04d}.png"; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True)
+# 60 fps: whole 30 fps steps plus true half steps (no optical-flow interpolation)
+half=len(fr)>1
+for g in sorted({2*f for f in fr}|({2*f+1 for f in fr[:-1]} if half else set())):
+    p=f"{out}/h{g:04d}.png"
+    if os.path.exists(p): continue
+    setup(g/2); sc.render.filepath=p; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True)
