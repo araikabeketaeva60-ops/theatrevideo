@@ -9,6 +9,7 @@ def dec(path,af=None,ch=1):
 def save(n,x): subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(SR),"-ac","2","-i","-","-c:a","pcm_f32le",f"{wd}/{n}.wav"],input=x.astype(np.float32).tobytes(),check=True)
 # ---- voice: light NR, low cut, gentle EQ, soft compression, de-ess (timbre untouched)
 V=dec(src,"volume=15dB,highpass=f=75:p=2,afftdn=nr=10:nf=-42:tn=1,equalizer=f=260:t=q:w=1.1:g=-2,equalizer=f=3400:t=q:w=1:g=1.6,highshelf=f=9500:g=1.2,deesser=i=0.25:m=0.4:f=0.5,acompressor=threshold=-24dB:ratio=2.4:attack=12:release=160:knee=6:makeup=2dB")[:,0]
+V=V[int(.0288*SR):]   # compensate filter latency so lips and voice stay locked
 S={};t=0;parts=[]
 for s in E["segments"]:
     n=round((s["out"]-s["in"])*fps); S[s["id"]]=t/fps; parts.append((t,s["in"],n)); t+=n
