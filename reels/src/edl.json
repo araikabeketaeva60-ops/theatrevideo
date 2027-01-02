@@ -2,10 +2,9 @@
  "segments":[
   {"id":"hook","in":1.85,"out":5.35,"crop":"MED"},
   {"id":"reveal","in":6.35,"out":8.95,"crop":"CLOSE"},
-  {"id":"broll1","in":9.6833,"out":13.1,"crop":"MED"},
-  {"id":"broll2","in":13.45,"out":15.4,"crop":"MED"},
-  {"id":"oneword","in":16.3333,"out":19.05,"crop":"MED"},
+  {"id":"moment","in":9.6833,"out":15.4,"crop":"MED"},
+  {"id":"oneword","in":16.3333,"out":19.05,"crop":"CLOSE"},
   {"id":"yet","in":20.0833,"out":23.55,"crop":"MED"},
   {"id":"limit","in":24.45,"out":28.95,"crop":"CLOSE"},
   {"id":"resolve","in":29.55,"out":36.25,"crop":"MED"},
-  {"id":"cta","in":41.2833,"out":48.05,"crop":"CLOSE"}]}
+  {"id":"cta","in":37.5833,"out":48.05,"crop":"CLOSE"}]}

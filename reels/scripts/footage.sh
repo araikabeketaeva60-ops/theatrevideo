@@ -5,7 +5,6 @@ GRADE="hqdn3d=1.2:1.0:3:3,colorbalance=bm=-0.015:rh=0.01,huesaturation=hue=4:sat
 python3 - "$HERE/src/edl.json" <<'P' | while read id in dur crop; do
 import json,sys
 for s in json.load(open(sys.argv[1]))["segments"]:
-    if s["id"] in ("broll1","broll2","yet"): continue   # covered by B-roll
     print(s["id"],s["in"],round((s["out"]-s["in"])*60),{"MED":"551:980:24:300","CLOSE":"495:880:52:400"}[s["crop"]])
 P
   echo "ffmpeg -nostdin -v error -y -ss $in -i '$SRC' -an -frames:v $((dur+3)) -vf \"fps=60,crop=$crop,$GRADE,scale=1080:1920:flags=lanczos:out_color_matrix=bt709,unsharp=5:5:0.45:3:3:0,setsar=1,format=yuv420p\" -c:v libx264 -preset veryfast -crf 10 -g 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 '$OUT/$id.mp4'"

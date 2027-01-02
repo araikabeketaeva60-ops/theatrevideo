@@ -1,7 +1,7 @@
-"""voice edit + original piano score + pencil foley -> mix.wav.  usage: mix.py <source.mp4> <samples_dir> <strokes.json> <workdir>"""
+"""voice edit + original piano score -> mix.wav.  usage: mix.py <source.mp4> <samples_dir> <workdir>"""
 import sys,json,subprocess,os,numpy as np
 from scipy.signal import butter,sosfilt,sosfiltfilt,fftconvolve,resample_poly
-src,pdir,stk,wd=sys.argv[1:5]; SR=48000; here=os.path.dirname(os.path.abspath(__file__))
+src,pdir,wd=sys.argv[1:4]; SR=48000; here=os.path.dirname(os.path.abspath(__file__))
 E=json.load(open(here+"/../src/edl.json")); fps=E["fps"]; rnd=np.random.default_rng(7)
 def dec(path,af=None,ch=1):
     r=subprocess.run(["ffmpeg","-v","error","-i",path,"-vn",*(["-af",af] if af else []),"-ac",str(ch),"-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout
@@ -44,7 +44,7 @@ def padn(t0,t1,ms,v):
             for d in(-.9,.7): pad[a:a+n,c]+=(v*env*np.sin(2*np.pi*f*2**((d*(1+.3*c))/1200)*tt+rnd.uniform(0,6))*(1+.15*np.sin(.7*tt+c)))[:max(0,len(pad)-a)]
 yet=S["yet"]+.80   # "әзірге" is spoken here: minor -> major turn
 q=lambda a,b,n:[a+(b-a)*i/n for i in range(n)]
-ch=[(x,)+c for x,c in zip(q(0,S["broll1"],2)+q(S["broll1"],yet,3),[((38,57,62,65,69)),(34,53,62,65,69),(43,58,62,65,70),(38,57,62,64,69),(36,55,60,62,67)])]
+ch=[(x,)+c for x,c in zip(q(0,S["moment"],2)+q(S["moment"],yet,3),[((38,57,62,65,69)),(34,53,62,65,69),(43,58,62,65,70),(38,57,62,64,69),(36,55,60,62,67)])]
 ch+=[(x,)+c for x,c in zip(q(yet,S["resolve"],2)+q(S["resolve"],S["cta"],2)+q(S["cta"],T-.2,2),[(41,60,65,69,72),(36,55,64,67,72),(38,57,65,69,72),(34,58,62,65,70),(41,57,60,65,69),(41,60,65,67,72)])]
 for i,c in enumerate(ch):
     t0=c[0]; t1=ch[i+1][0] if i+1<len(ch) else T; warm=t0>=yet-.01; d=(t1-t0)
@@ -61,12 +61,7 @@ fi=int(.25*SR); mus[:fi]*=np.linspace(.3,1,fi)[:,None]; fo=int(1.3*SR); mus[-fo:
 env=np.sqrt(np.maximum(1e-12,sosfiltfilt(butter(1,2.2,"low",fs=SR,output="sos"),voice**2))); act=env>10**(-40/20)
 voice*=10**(-18/20)/np.sqrt((voice[act]**2).mean()); mus*=10**(-33/20)/np.sqrt((mus**2).mean())
 sp=np.clip(env/np.percentile(env[act],50),0,1); duck=10**((4.5-6.0*sosfiltfilt(butter(1,1.2,"low",fs=SR,output="sos"),sp))/20); mus*=duck[:,None]
-# ---- pen on paper, barely audible
-fol=np.zeros(N); w0=S["oneword"]+1.2; json.dump({"write_start":w0},open(wd+"/write.json","w"))
-for a,b in json.load(open(stk)):
-    a+=w0;b+=w0; n=int((b-a)*SR); u=np.linspace(0,1,n); x=rnd.standard_normal(n)*np.sin(np.pi*u)**.6*(1+.35*np.sin(2*np.pi*rnd.uniform(9,14)*u)); i=int((a-1/15)*SR); fol[i:i+n]+=x
-fol=sosfilt(butter(2,[1400,6000],"band",fs=SR,output="sos"),fol); fol*=10**(-41/20)/np.sqrt((fol[fol!=0]**2).mean())
-save("voice",np.stack([voice]*2,1)); save("music",mus); save("premix",np.stack([voice+fol]*2,1)+mus)
+save("voice",np.stack([voice]*2,1)); save("music",mus); save("premix",np.stack([voice]*2,1)+mus)
 def meas(f,af=""):
     e=subprocess.run(["ffmpeg","-hide_banner","-nostats","-i",f,"-af",af+"ebur128=peak=true","-f","null","-"],capture_output=True,text=True).stderr.split("Summary:")[-1]
     return float(re.search(r"I:\s+(-?[\d.]+)",e)[1]),float(re.search(r"Peak:\s+(-?[\d.]+)",e)[1])

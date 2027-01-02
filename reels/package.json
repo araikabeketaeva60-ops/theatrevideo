@@ -8,7 +8,6 @@
   "dependencies": {
     "@audio-samples/piano-velocity4": "*",
     "@fontsource-variable/inter": "^5",
-    "@fontsource/caveat": "^5",
     "@remotion/cli": "^4",
     "react": "^19",
     "react-dom": "^19",

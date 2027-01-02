@@ -1,6 +1,6 @@
 import edl from "./edl.json";
 export const fps = edl.fps;
-type Id = "hook" | "reveal" | "broll1" | "broll2" | "oneword" | "yet" | "limit" | "resolve" | "cta";
+type Id = "hook" | "reveal" | "moment" | "oneword" | "yet" | "limit" | "resolve" | "cta";
 let t = 0;
 export const seg = Object.fromEntries(
   edl.segments.map((s) => {
@@ -13,5 +13,3 @@ export const seg = Object.fromEntries(
 export const total = t;
 /** timeline frame at which a given source second is heard */
 export const at = (id: Id, sourceSec: number) => seg[id].from + Math.round((sourceSec - seg[id].in) * fps);
-/** pen shot starts under the previous line (L-cut) */
-export const writeFrom = seg.oneword.from + Math.round(1.2 * fps);
