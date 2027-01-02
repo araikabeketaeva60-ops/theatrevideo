@@ -4,3 +4,4 @@
 *.wav
 *.mkv
 __pycache__/
+!reel/ARAI_nege_kesh_bastadym.mp4
