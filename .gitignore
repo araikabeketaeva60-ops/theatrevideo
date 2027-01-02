@@ -1,0 +1,6 @@
+# Rendered/source media stays out of this public repository
+*.mp4
+*.mov
+*.wav
+*.mkv
+__pycache__/
